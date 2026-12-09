@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Lab демо</title>
+<meta name="claude:search" content="Кликабельный прототип сервиса Product Lab: банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, круглый стол, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  продуктовый SaaS-прототип для защиты на хакатоне, уверенный и технологичный
+   IDEA   пульт лаборатории: продукт входит, команда ИИ-агентов его проверяет, выходит отчёт
+   PICTURE схема агентов со светящимися связями, как поток автоматизации в референсе
+   COLOUR ночной фон #060714, стеклянные панели, циан #38d6f5 и фиолет #8b6cff, статусы зелёный/янтарь/красный
+   TYPE   Manrope 800 для заголовков + Inter для текста
+   LAYOUT шапка с шагами, каждый шаг — один экран; на телефоне всё в одну колонку */
+:root{color-scheme:dark;--bg:#060714;--ink:#eef0ff;--mut:#a4a9d4;--line:rgba(130,145,255,.22);--cy:#38d6f5;--vi:#8b6cff;--pk:#c86bff;--ok:#3ee6a8;--warn:#ffb547;--bad:#ff5d7a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 85% 10%,rgba(139,108,255,.28),transparent 70%),radial-gradient(50% 45% at 5% 60%,rgba(56,214,245,.14),transparent 70%),radial-gradient(40% 40% at 70% 100%,rgba(200,107,255,.18),transparent 70%)}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.grad{background:linear-gradient(90deg,var(--cy),var(--vi) 60%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,7,20,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Manrope,sans-serif;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cy),var(--vi));box-shadow:0 0 18px rgba(56,214,245,.5);display:grid;place-items:center}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:10px;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a b{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600}
+nav a[aria-current]{color:var(--ink);background:rgba(139,108,255,.16)}
+nav a[aria-current] b{background:linear-gradient(135deg,var(--cy),var(--vi));border-color:transparent;color:#05060f}
+nav a.done b{border-color:var(--ok);color:var(--ok)}
+.btn{font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid rgba(140,160,255,.45);border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 16px rgba(56,214,245,.3)}
+.btn.pri{background:#fff;color:#0a0b1c;border-color:#fff}
+.btn.pri:hover{box-shadow:0 0 22px rgba(255,255,255,.35)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.note{font-size:13px;color:var(--mut);padding:10px 0}
+section{display:none;padding-block:clamp(24px,3.5vw,48px) 64px}
+section.on{display:block}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.head p{max-width:62ch;margin-top:10px}
+.glass{background:linear-gradient(160deg,rgba(44,50,120,.5),rgba(14,16,42,.72));border:1px solid var(--line);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.drop{border:1.5px dashed rgba(56,214,245,.45);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;cursor:pointer;background:rgba(56,214,245,.05)}
+.drop:hover,.drop.over{background:rgba(56,214,245,.12);border-color:var(--cy)}
+.recog{display:grid;gap:8px;margin-top:16px}
+.recog div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.recog div::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.recog .run{color:var(--cy)}.recog .run::before{border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
+.recog .ok{color:var(--ink)}.recog .ok::before{background:var(--ok);border-color:var(--ok)}
+.empty{min-height:300px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut);background:rgba(5,6,18,.4)}
+.link{background:none;border:0;color:var(--cy);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:8px 0;min-height:44px}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.ic{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(56,214,245,.25),rgba(139,108,255,.35));border:1px solid rgba(140,170,255,.35)}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+label{display:block;font-size:14px;color:var(--mut);margin:18px 0 8px}
+textarea{width:100%;min-height:300px;font:15px/1.6 Inter,sans-serif;color:var(--ink);background:rgba(5,6,18,.6);border:1px solid var(--line);border-radius:14px;padding:16px;resize:vertical}
+.ag{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ag:first-of-type{border-top:0}
+.av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 15px Manrope,sans-serif;color:#05060f}
+.ag small,.card small{display:block;color:var(--mut);font-size:13px;line-height:1.4}
+.kicker{font-size:14px;color:var(--cy);font-weight:600;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mut);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid rgba(130,145,255,.12);vertical-align:top}
+td.v{white-space:nowrap;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-ok{color:var(--ok);background:rgba(62,230,168,.1)}.p-warn{color:var(--warn);background:rgba(255,181,71,.1)}.p-bad{color:var(--bad);background:rgba(255,93,122,.1)}
+.graph{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:28px 72px;align-items:center}
+.graph>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:14px;position:relative;z-index:1}
+.col h3{font-size:15px;color:var(--mut);font-weight:600}
+.card{position:relative;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(44,50,120,.55),rgba(14,16,42,.8));transition:border-color .4s,box-shadow .4s}
+.card .top{display:flex;gap:12px;align-items:center}
+.card .st{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
+.card .find{font-size:14px;margin-top:10px;display:none;color:#dfe2ff}
+.card.run{border-color:rgba(56,214,245,.8);box-shadow:0 0 26px rgba(56,214,245,.3)}
+.card.run .st{color:var(--cy)}
+.card.done{border-color:rgba(139,108,255,.6)}
+.card.done .st{color:var(--ok)}
+.card.done .find{display:block}
+.prog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width linear}
+.core{display:grid;gap:18px;position:relative;z-index:1}
+.core .card{padding:20px}
+.core .big{border-color:rgba(56,214,245,.55);box-shadow:0 0 40px rgba(139,108,255,.3)}
+path.ln{fill:none;stroke:rgba(130,145,255,.25);stroke-width:1.5}
+path.ln.on{stroke:var(--cy);stroke-width:2;stroke-dasharray:6 8;animation:flow 1s linear infinite;filter:drop-shadow(0 0 4px var(--cy))}
+path.ln.ok{stroke:rgba(139,108,255,.75);stroke-width:2}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px;align-items:start}
+.feed{display:grid;gap:14px;max-height:640px;overflow-y:auto;padding-right:6px}
+.msg{display:flex;gap:12px;align-items:flex-start;animation:in .4s ease both}
+.msg .bub{padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(30,34,80,.55);max-width:70ch}
+.msg .who{font-size:13px;color:var(--mut);margin-bottom:3px}
+.msg.ex .bub{background:rgba(56,214,245,.07);border-color:rgba(56,214,245,.3)}
+.msg.co .bub{background:linear-gradient(135deg,rgba(56,214,245,.14),rgba(139,108,255,.22));border-color:rgba(139,108,255,.55)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.typing{font-size:14px;color:var(--mut);padding-left:52px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px Inter,sans-serif;color:var(--ink);background:rgba(139,108,255,.12);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:left}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,rgba(56,214,245,.3),rgba(139,108,255,.4));border-color:var(--cy)}
+.ans{margin-top:14px;padding:14px;border-radius:14px;background:rgba(5,6,18,.55);border:1px solid var(--line);font-size:15px;min-height:72px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:16px;margin-bottom:20px}
+.kpi b{display:block;font:800 clamp(32px,3.6vw,44px) Manrope,sans-serif;letter-spacing:-.02em}
+.kpi span{font-size:14px;color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px max-content;gap:14px;align-items:center;padding:10px 0;border-top:1px solid rgba(130,145,255,.12)}
+.row:first-of-type{border-top:0}
+.meter{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.row .n{font-size:13px;color:var(--mut);white-space:nowrap}
+ul.q{margin:0;padding-left:18px;display:grid;gap:8px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid rgba(130,145,255,.12);font-size:15px}
+.rw:first-of-type{border-top:0}
+.rw s{color:var(--mut);text-decoration-color:rgba(255,93,122,.6)}
+.rw em{font-style:normal;color:#dffaff}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+pre.mat{white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;margin:0;padding:16px;border-radius:14px;background:rgba(5,6,18,.55);border:1px solid var(--line);max-height:360px;overflow-y:auto}
+.wi{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+.sl{margin-bottom:18px}
+.sl .l{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.sl .l b{white-space:nowrap;color:var(--cy)}
+input[type=range]{width:100%;height:44px;background:transparent;-webkit-appearance:none;appearance:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--cy),var(--vi))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 14px rgba(56,214,245,.8)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 14px rgba(56,214,245,.8)}
+.db{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid rgba(130,145,255,.12)}
+.db:first-of-type{border-top:0}
+.trk{position:relative;height:28px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.08)}
+.trk .seg{position:absolute;top:12px;height:4px;border-radius:4px}
+.trk .dot{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;transition:left .35s}
+.trk .was{background:#0b0c22;border:2px solid var(--mut)}
+.trk .now{background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.dl{font:700 16px Manrope,sans-serif;text-align:right;white-space:nowrap}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.avg{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.avg b{font:800 clamp(44px,5vw,64px) Manrope,sans-serif;letter-spacing:-.03em}
+.quote{font-size:14px;color:#dfe2ff;margin-top:4px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding-left:186px;padding-right:80px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px}
+@media(max-width:1000px){.graph{grid-template-columns:minmax(0,1fr);gap:18px}.graph>svg{display:none}.core{order:-1}}
+@media(max-width:860px){.grid2,.table,.wi,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr) 56px}.db .trk{grid-column:1/-1;grid-row:2}.scale{padding:0}.row{grid-template-columns:minmax(0,1fr) 70px max-content}.rw{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}.feed{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#05060f" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L15 9V3M8 3h8M7 15h10"/></svg></i>Product Lab</div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+<p class="note">Демо-сценарий: тариф и банк вымышленные, ответы агентов заранее прописаны. Оценки — модельные, не прогноз продаж.</p>
+
+<section id="upload">
+  <div class="head"><div><h1>Проверьте продукт на <span class="grad">виртуальной аудитории</span> до запуска</h1><p class="mut">Загрузите тариф, презентацию или условия. Команда ИИ-агентов разберёт предложение, смоделирует реакцию клиентов и соберёт отчёт с рекомендациями.</p></div></div>
+  <div class="grid2">
+    <div class="glass">
+      <div class="drop" id="drop"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div><b id="fname">Перетащите файл или нажмите, чтобы выбрать</b><small class="mut" style="display:block" id="fsub">PDF, Word, PowerPoint или текст</small></div></div>
+      <input type="file" id="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" hidden>
+      <div class="recog" id="recog" hidden></div>
+      <label for="prod">Условия продукта</label>
+      <div class="empty" id="empty"><div>Здесь появятся условия после распознавания файла<br><button class="link" id="sample">или взять пример тарифа</button></div></div>
+      <textarea id="prod" hidden></textarea>
+    </div>
+    <div class="glass">
+      <div class="kicker">Кто будет проверять</div>
+      <h3 style="margin-bottom:6px">5 виртуальных клиентов</h3>
+      <div id="listC"></div>
+      <h3 style="margin:16px 0 6px">4 агента-эксперта и координатор</h3>
+      <div id="listE"></div>
+      <div class="foot"><span class="mut" style="font-size:14px">Займёт около минуты</span><button class="btn pri" data-go="parse" id="launch" disabled>Запустить лабораторию <span aria-hidden="true">→</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="parse">
+  <div class="head"><div><h2>Аналитик условий нашёл 8 параметров, 3 требуют внимания</h2><p class="mut">Все условия собраны в одну таблицу. Отмечено, что клиент может не заметить или понять неправильно.</p></div><button class="btn pri" data-go="agents">Передать агентам <span aria-hidden="true">→</span></button></div>
+  <div class="glass scroll"><table><thead><tr><th>Параметр</th><th>Значение</th><th>Оценка</th><th>Комментарий агента</th></tr></thead><tbody id="params"></tbody></table></div>
+</section>
+
+<section id="agents">
+  <div class="head"><div><h2>Агенты проверяют тариф</h2><p class="mut" id="agStatus">Координатор раздаёт задачи…</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rerun">Перезапустить</button><button class="btn pri" data-go="table">Круглый стол <span aria-hidden="true">→</span></button></div></div>
+  <div class="graph" id="graph">
+    <svg id="lines" aria-hidden="true"></svg>
+    <div class="col"><h3>Виртуальные клиенты</h3><div class="col" id="colC"></div></div>
+    <div class="core">
+      <div class="card big" id="prodCard"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg></div><div><b>Тариф «Старт Бизнес»</b><small>РКО для ИП и малого бизнеса</small></div></div></div>
+      <div class="card big" id="coord"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></div><div><b>Координатор</b><small id="coordSt">ожидает</small></div></div><div class="prog"><i id="coordBar"></i></div></div>
+    </div>
+    <div class="col"><h3>Агенты-эксперты</h3><div class="col" id="colE"></div></div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="head"><div><h2>Круглый стол: клиенты спорят, эксперты отвечают</h2><p class="mut">Обсуждение собирает координатор. Справа можно задать вопрос любому клиенту.</p></div><button class="btn pri" data-go="report">Отчёт <span aria-hidden="true">→</span></button></div>
+  <div class="table">
+    <div class="glass"><div class="feed" id="feed" aria-live="polite"></div></div>
+    <div class="glass">
+      <div class="kicker">Спросить клиента</div>
+      <div class="chips" id="pick"></div>
+      <div class="chips" id="qs" style="margin-top:14px"></div>
+      <div class="ans" id="ans"><span class="mut">Выберите клиента и вопрос.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="head"><div><h2>Онлайн-ИП тариф понравится, остальных отпугнут абонплата и условие по остатку</h2><p class="mut">Сводка координатора по 5 клиентам и 4 экспертам.</p></div><button class="btn pri" data-go="whatif">Проверить «Что, если?» <span aria-hidden="true">→</span></button></div>
+  <div class="kpis">
+    <div class="glass kpi"><b class="grad" id="kAvg">48</b><span>индекс интереса из 100</span></div>
+    <div class="glass kpi"><b>3 из 5</b><span>клиентов скорее откажутся</span></div>
+    <div class="glass kpi"><b>5</b><span>возражений</span></div>
+    <div class="glass kpi"><b>4</b><span>непонятные формулировки</span></div>
+  </div>
+  <div class="grid2">
+    <div class="glass"><h3 style="margin-bottom:12px">Возражения <span class="mut" style="font-weight:500">· сколько клиентов назвали</span></h3><div id="obj"></div></div>
+    <div class="glass"><h3 style="margin-bottom:12px">Что нравится</h3><div id="plus"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="glass"><h3 style="margin-bottom:6px">Непонятные формулировки</h3><p class="mut" style="font-size:14px;margin-bottom:6px">Было → предлагает редактор понятности</p><div id="rew"></div></div>
+    <div class="glass"><h3 style="margin-bottom:12px">Вопросы, которые зададут клиенты</h3><ul class="q" id="ques"></ul></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="glass"><h3 style="margin-bottom:12px">Что изменить и протестировать</h3><ul class="q" id="recs"></ul></div>
+    <div class="glass"><h3 style="margin-bottom:12px">Готовые материалы</h3>
+      <div class="tabs"><button class="chip" aria-pressed="true" data-mat="faq">FAQ для колл-центра</button><button class="chip" aria-pressed="false" data-mat="obj">Ответы на возражения</button><button class="btn" id="copy" style="margin-left:auto">Копировать</button></div>
+      <pre class="mat" id="mat"></pre></div>
+  </div>
+</section>
+
+<section id="whatif">
+  <div class="head"><div><h2>Что, если изменить условия?</h2><p class="mut">Двигайте параметры: агенты пересчитывают реакцию. Серая точка — базовый тариф, голубая — новый вариант.</p></div></div>
+  <div class="wi">
+    <div class="glass">
+      <div class="kicker">Готовые варианты</div>
+      <div class="chips" id="presets" style="margin-bottom:20px"></div>
+      <div id="sliders"></div>
+    </div>
+    <div class="glass">
+      <div class="avg"><b class="grad" id="avgNow">48</b><span class="mut">средний индекс интереса, было <span id="avgWas">48</span></span><span class="dl" id="avgD"></span></div>
+      <div class="scale"><span>0</span><span>50</span><span>100</span></div>
+      <div id="dbs"></div>
+      <div class="msg co" style="margin-top:16px"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div class="bub"><div class="who">Координатор</div><div id="verdict"></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const STEPS=[['upload','Загрузка'],['parse','Разбор'],['agents','Агенты'],['table','Круглый стол'],['report','Отчёт'],['whatif','Что, если?']];
+const C=[
+ {id:'a',n:'Айгерим',r:'ИП, салон красоты, Алматы',t:'Главное — цена',col:'#38d6f5',s:38,w:{fee:6,acq:1,bal:3,cash:2,free:2},
+  f:'«После трёх бесплатных месяцев 58 800 ₸ в год только за счёт — много для салона».',
+  q:['Абонплата меня держит дальше. Пока 4 900 ₸ в месяц — останусь там, где есть.','Уже интереснее, но посчитаю, сколько выйдет с комиссиями.','С такой ценой переведу салон, тем более карта бесплатно.'],
+  a:['Бесплатное обслуживание хотя бы первый год или пока оборот небольшой.','Что такое «среднемесячный остаток» и как он считается — по дням?','С бесплатными пакетами для ИП, которые рекламируют в соцсетях.']},
+ {id:'e',n:'Ерлан',r:'ТОО, оптовая торговля, Шымкент',t:'Сравнивает банки',col:'#8b6cff',s:47,w:{fee:3,acq:1,bal:5,cash:1,free:4},
+  f:'«10 бесплатных переводов только при остатке от 300 000 ₸. Фактически плачу за каждый».',
+  q:['Условие по остатку убивает выгоду. Сравнение с другими банками не в вашу пользу.','Близко к рынку. Решу по скорости переводов и поддержке.','Без условий по остатку и с пакетом переводов — переводим зарплатный проект тоже.'],
+  a:['Убрать условие по остатку и дать 30 бесплатных переводов.','Что будет, если остаток упадёт ниже порога в середине месяца?','С 2–3 банками, где у меня уже есть счета: сравниваю таблицу комиссий.']},
+ {id:'d',n:'Динара',r:'Кофейня, Астана',t:'Сокращает расходы',col:'#c86bff',s:52,w:{fee:2,acq:7,bal:2,cash:1,free:1},
+  f:'«Эквайринг 1,9% — главная строка расходов. Порог 3 млн для 1,5% мне недостижим».',
+  q:['При 1,9% на эквайринг переход не окупится — это главная моя трата.','Ставка приемлемая, но жду выгоду на старте, а не через полгода.','Такой эквайринг экономит мне больше, чем стоит обслуживание. Подключаю.'],
+  a:['Эквайринг 1,5% от оборота 1,5 млн или первые 3 месяца по льготной ставке.','Входит ли аренда терминала в 1,9% или это отдельно?','С текущим банком: там 1,8%, но без бесплатных месяцев.']},
+ {id:'t',n:'Тимур',r:'Онлайн-магазин, 24 года',t:'Скорость и приложение',col:'#3ee6a8',s:71,w:{fee:2,acq:3,bal:1,cash:0,free:2},
+  f:'«Открытие онлайн за 15 минут и бесплатная карта — то, что нужно. Цена второстепенна».',
+  q:['Стало дороже, чем ждал. Посмотрю, что предложат другие.','Нормально. Главное, чтобы приложение не тормозило.','Отлично: быстро и недорого. Порекомендую знакомым селлерам.'],
+  a:['Интеграцию с маркетплейсами и выгрузку в бухгалтерию в один клик.','Можно ли выставлять счета клиентам прямо из приложения?','С приложениями, где счёт открывается за 10 минут без визита.']},
+ {id:'s',n:'Сауле',r:'Магазин в райцентре, 52 года',t:'Скептик, наличные',col:'#ffb547',s:31,w:{fee:3,acq:1,bal:4,cash:6,free:1},
+  f:'«Снятие наличных 0,9%, минимум 500 ₸. Много мелкого шрифта — не доверяю».',
+  q:['Наличные снимать дорого, условий много. Останусь в своём банке.','Лучше, но хочу, чтобы менеджер объяснил всё на казахском.','Если снятие дешёвое и без сносок — попробую.'],
+  a:['Снятие наличных без комиссии до 500 000 ₸ в месяц и понятный договор.','Почему банк может поменять тарифы за 10 дней? Мне придут уведомления?','С банком, где работаю 10 лет: дороже, но всё понятно.']}
+];
+const E=[
+ {n:'Аналитик условий',r:'Параметры и скрытые условия',ic:'M4 6h16M4 12h10M4 18h7',f:'Найдено условие по остатку в сноске и годовая стоимость 58 800 ₸.'},
+ {n:'Конкурентный аналитик',r:'Сравнение с рынком',ic:'M4 20V10M10 20V4M16 20v-7M22 20H2',f:'На рынке есть пакеты для ИП без абонплаты. Риск — оттоку подвержены ценовые клиенты.'},
+ {n:'Редактор понятности',r:'Ясность формулировок',ic:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',f:'4 формулировки требуют объяснения менеджера. Предложены замены.'},
+ {n:'Комплаенс-проверка',r:'Прозрачность раскрытия',ic:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',f:'Условие по остатку стоит вынести из сноски в основную таблицу.'}
+];
+const PROD=`Тариф «Старт Бизнес» для ИП и малого бизнеса
+
+• Обслуживание счёта: 4 900 ₸ в месяц. Первые 3 месяца — 0 ₸.
+• Открытие счёта: онлайн за 15 минут, без визита в отделение.
+• Переводы ИП и юрлицам в другие банки: 10 бесплатно в месяц*, далее 250 ₸.
+• Переводы физлицам: до 1 000 000 ₸ в месяц без комиссии, далее 1%.
+• Снятие наличных: 0,9%, минимум 500 ₸.
+• Эквайринг: 1,9% от оборота; 1,5% при обороте от 3 000 000 ₸ в месяц.
+• Бизнес-карта: выпуск и обслуживание бесплатно.
+
+* Бесплатные переводы действуют при среднемесячном остатке от 300 000 ₸.
+Банк вправе изменять тарифы в одностороннем порядке с уведомлением клиента за 10 календарных дней.`;
+const PARAMS=[
+ ['Обслуживание счёта','4 900 ₸/мес','warn','Первые 3 месяца бесплатно. Годовая стоимость 58 800 ₸ нигде не показана.'],
+ ['Открытие счёта','онлайн, 15 мин','ok','Сильное преимущество, стоит вынести в заголовок.'],
+ ['Переводы ИП и юрлицам','10 бесплатно, далее 250 ₸','bad','Бесплатность зависит от остатка от 300 000 ₸, условие спрятано в сноске.'],
+ ['Переводы физлицам','до 1 млн ₸ без комиссии','ok','Понятно и конкурентно.'],
+ ['Снятие наличных','0,9%, мин. 500 ₸','warn','Для небольших сумм минимум 500 ₸ даёт фактическую ставку выше 0,9%.'],
+ ['Эквайринг','1,9% / 1,5% от 3 млн ₸','warn','Порог 3 млн недостижим для большинства микробизнеса.'],
+ ['Бизнес-карта','бесплатно','ok','Нравится клиентам, понятно без пояснений.'],
+ ['Изменение тарифов','уведомление за 10 дней','bad','Вызывает недоверие. Не указан канал уведомления.']
+];
+const OBJ=[['Бесплатные переводы только при остатке от 300 000 ₸',4,'bad'],['Абонплата 4 900 ₸ после трёх месяцев',3,'bad'],['Эквайринг 1,9% и недостижимый порог 3 млн ₸',2,'warn'],['Изменение тарифов за 10 дней',2,'warn'],['Снятие наличных: минимум 500 ₸',1,'warn']];
+const PLUS=[['Открытие онлайн за 15 минут',4],['Бесплатная бизнес-карта',3],['Три месяца без абонплаты',3],['Переводы физлицам до 1 млн ₸ без комиссии',2]];
+const REW=[['При среднемесячном остатке от 300 000 ₸','Если в среднем за месяц на счёте 300 000 ₸ и больше'],['Изменять тарифы в одностороннем порядке','Если тариф изменится, мы сообщим в приложении и по SMS за 10 дней'],['0,9%, минимум 500 ₸','0,9% от суммы, но не меньше 500 ₸: при снятии 50 000 ₸ комиссия 500 ₸'],['1,5% при обороте от 3 000 000 ₸','Ставка снизится до 1,5%, если оплаты картами за месяц превысят 3 млн ₸']];
+const QUES=['Как считается среднемесячный остаток и что будет, если он упадёт?','Сколько тариф стоит в год со всеми комиссиями?','Входит ли аренда POS-терминала в эквайринг?','Как я узнаю об изменении тарифа?','Можно ли перейти на другой тариф без закрытия счёта?','Есть ли обслуживание на казахском языке?'];
+const RECS=['Убрать условие по остатку или снизить порог до 100 000 ₸ — главный риск, назвали 4 из 5.','Проверить пакет для общепита и торговли: эквайринг 1,5% от оборота 1,5 млн ₸.','Показывать годовую стоимость тарифа рядом с ежемесячной.','Перенести сноску про остаток в основную таблицу условий.','Отдельно протестировать бесплатное обслуживание первые 6 месяцев.'];
+const MAT={faq:`FAQ: тариф «Старт Бизнес»
+
+— Сколько стоит обслуживание?
+4 900 ₸ в месяц, первые 3 месяца бесплатно.
+
+— Когда переводы ИП и юрлицам бесплатны?
+10 переводов в месяц бесплатны, если в среднем за месяц на счёте 300 000 ₸ и больше. Иначе — 250 ₸ за перевод.
+
+— Как считается среднемесячный остаток?
+Сумма остатков на конец каждого дня, делённая на число дней в месяце.
+
+— Сколько стоит снятие наличных?
+0,9% от суммы, но не меньше 500 ₸.
+
+— Как я узнаю об изменении тарифа?
+Уведомление придёт в приложение и по SMS за 10 календарных дней.`,
+obj:`Ответы на возражения
+
+«4 900 ₸ в месяц — дорого»
+Первые 3 месяца бесплатно, карта и переводы физлицам до 1 млн ₸ без комиссии. Давайте посчитаем вашу экономию на переводах.
+
+«Бесплатные переводы — только при большом остатке»
+Понимаю. Посмотрим ваши средние остатки: если выходит меньше 300 000 ₸, подберём, во что обойдутся переводы.
+
+«У другого банка эквайринг дешевле»
+Уточните ставку с учётом аренды терминала. У нас терминал и подключение входят в 1,9%.`};
+const SL=[
+ {k:'fee',l:'Обслуживание в месяц',min:0,max:9900,st:100,v:4900,u:v=>fmt(v)+' ₸'},
+ {k:'acq',l:'Эквайринг',min:1.2,max:2.5,st:.1,v:1.9,u:v=>v.toFixed(1).replace('.',',')+'%'},
+ {k:'bal',l:'Остаток для бесплатных переводов',min:0,max:500000,st:50000,v:300000,u:v=>v?'от '+fmt(v)+' ₸':'без условия'},
+ {k:'free',l:'Бесплатных переводов в месяц',min:0,max:50,st:5,v:10,u:v=>v+' шт.'},
+ {k:'cash',l:'Снятие наличных',min:0,max:1.5,st:.1,v:.9,u:v=>v.toFixed(1).replace('.',',')+'%'}
+];
+const BASE=Object.fromEntries(SL.map(s=>[s.k,s.v]));
+const PRESETS=[['Базовый',{}],['Без условия по остатку',{bal:0}],['Пакет для кофеен',{acq:1.5,fee:3900}],['Эконом',{fee:0,free:5,bal:0}]];
+const av=(p)=>`<div class="av" style="background:${p.col}">${p.n[0]}</div>`;
+const eav=(e)=>`<div class="ic" style="width:40px;height:40px"><svg viewBox="0 0 24 24"><path d="${e.ic}"/></svg></div>`;
+
+/* nav and routing */
+const nav=$('#nav');
+nav.innerHTML=STEPS.map(([id,t],i)=>`<a href="#${id}" data-id="${id}"><b>${i+1}</b>${t}</a>`).join('');
+let ran=false,fed=false;
+function go(id){
+  if(!STEPS.some(s=>s[0]===id))id='upload';
+  const idx=STEPS.findIndex(s=>s[0]===id);
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  nav.querySelectorAll('a').forEach((a,i)=>{a.toggleAttribute('aria-current',i===idx);a.classList.toggle('done',i<idx)});
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  window.scrollTo(0,0);
+  if(id==='agents'){requestAnimationFrame(drawLines);if(!ran)run()}
+  if(id==='table'&&!fed)feed();
+}
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.id)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* upload */
+const drop=$('#drop');
+drop.addEventListener('click',()=>$('#file').click());
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)load(f.name,f.size)});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)load(f.name,f.size)});
+$('#sample').addEventListener('click',e=>{e.stopPropagation();load('Тариф Старт Бизнес.pdf',0)});
+const RSTEPS=['Читаю документ','Извлекаю текст и таблицы','Нахожу тарифы, сноски и условия','Готово: 8 параметров, 2 сноски'];
+function load(name,size){
+  $('#fname').textContent=name;$('#fsub').textContent=size?Math.max(1,Math.round(size/1024))+' КБ · распознаю…':'пример · распознаю…';
+  $('#launch').disabled=true;$('#prod').hidden=true;$('#empty').hidden=false;$('#empty').firstElementChild.textContent='Распознаю документ…';
+  const rc=$('#recog');rc.hidden=false;rc.innerHTML=RSTEPS.map(t=>`<div>${t}</div>`).join('');
+  const it=[...rc.children],k=reduce?0:1;
+  it.forEach((d,i)=>{setTimeout(()=>{it.forEach((x,j)=>x.className=j<i?'ok':j===i?'run':'')},i*750*k)});
+  setTimeout(()=>{it.forEach(x=>x.className='ok');$('#empty').hidden=true;const ta=$('#prod');ta.hidden=false;ta.value='';
+    $('#fsub').textContent='распознано · нажмите, чтобы выбрать другой файл';
+    let n=0;const step=()=>{n=Math.min(PROD.length,n+(reduce?PROD.length:18));ta.value=PROD.slice(0,n);ta.scrollTop=ta.scrollHeight;if(n<PROD.length)requestAnimationFrame(step);else{ta.scrollTop=0;$('#launch').disabled=false}};step()},RSTEPS.length*750*k);
+}
+$('#listC').innerHTML=C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b><small>${p.r} · ${p.t}</small></div></div>`).join('');
+$('#listE').innerHTML=E.map(e=>`<div class="ag">${eav(e)}<div><b>${e.n}</b><small>${e.r}</small></div></div>`).join('');
+
+/* parse */
+const LBL={ok:'Понятно',warn:'Внимание',bad:'Риск'};
+$('#params').innerHTML=PARAMS.map(r=>`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td><span class="pill p-${r[2]}">${LBL[r[2]]}</span></td><td>${r[3]}</td></tr>`).join('');
+
+/* agents */
+const cardHTML=(id,head,sub,find,avh)=>`<div class="card" id="${id}"><div class="top">${avh}<div><b>${head}</b><small>${sub}</small></div><span class="st">в очереди</span></div><div class="prog"><i></i></div><div class="find">${find}</div></div>`;
+$('#colC').innerHTML=C.map(p=>cardHTML('c-'+p.id,p.n,p.t,p.f,av(p))).join('');
+$('#colE').innerHTML=E.map((e,i)=>cardHTML('e-'+i,e.n,e.r,e.f,eav(e))).join('');
+const agentIds=[...C.map(p=>'c-'+p.id),...E.map((e,i)=>'e-'+i)];
+function drawLines(){
+  const g=$('#graph'),s=$('#lines');if(!g.offsetWidth||getComputedStyle(s).display==='none')return;
+  const gr=g.getBoundingClientRect(),cr=$('#coord').getBoundingClientRect(),pr=$('#prodCard').getBoundingClientRect();
+  const P=(id,side)=>{const r=document.getElementById(id).getBoundingClientRect();return side==='r'?[r.right-gr.left,r.top+r.height/2-gr.top]:[r.left-gr.left,r.top+r.height/2-gr.top]};
+  const cy=cr.top+cr.height/2-gr.top;
+  let h=`<path class="ln ok" d="M${pr.left+pr.width/2-gr.left} ${pr.bottom-gr.top} V${cr.top-gr.top}"/>`;
+  agentIds.forEach(id=>{const left=id[0]==='c';const [x,y]=P(id,left?'r':'l');const x0=left?cr.left-gr.left:cr.right-gr.left;const mx=(x+x0)/2;
+    const el=document.getElementById(id);const cls=el.classList.contains('run')?'on':el.classList.contains('done')?'ok':'';
+    h+=`<path class="ln ${cls}" data-for="${id}" d="M${x0} ${cy} C${mx} ${cy} ${mx} ${y} ${x} ${y}"/>`});
+  s.innerHTML=h;
+}
+const roG=new ResizeObserver(drawLines);roG.observe($('#graph'));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timers=[];
+function setSt(id,st,txt,dur){const el=document.getElementById(id);el.classList.remove('run','done');if(st)el.classList.add(st);el.querySelector('.st').textContent=txt;const bar=el.querySelector('.prog i');bar.style.transitionDuration=(dur||0)+'ms';bar.style.width=st==='run'?'100%':st==='done'?'100%':'0';drawLines()}
+function run(){
+  ran=true;timers.forEach(clearTimeout);timers=[];
+  agentIds.forEach(id=>setSt(id,'','в очереди'));
+  $('#coordSt').textContent='раздаёт задачи';$('#coordBar').style.transition='none';$('#coordBar').style.width='0';
+  $('#agStatus').textContent='Координатор раздаёт задачи…';
+  const k=reduce?0:1;let doneN=0;
+  agentIds.forEach((id,i)=>{const start=(300+i*380)*k,dur=(1600+(i*530)%1300)*k;
+    timers.push(setTimeout(()=>{setSt(id,'run','анализирует',dur);$('#agStatus').textContent='Работают агенты: '+document.querySelectorAll('.card.run').length+' из 9'},start));
+    timers.push(setTimeout(()=>{setSt(id,'done','готово');doneN++;$('#agStatus').textContent='Готово '+doneN+' из 9';
+      if(doneN===agentIds.length){$('#coordSt').textContent='сводит выводы';$('#coordBar').style.transition='width '+(1200*k)+'ms linear';$('#coordBar').style.width='100%';
+        timers.push(setTimeout(()=>{$('#coordSt').textContent='отчёт готов';$('#agStatus').textContent='Все 9 агентов закончили. 5 возражений, 6 вопросов, 4 непонятные формулировки.'},1200*k))}},start+dur));
+  });
+}
+$('#rerun').addEventListener('click',run);
+
+/* round table */
+const by=id=>C.find(p=>p.id===id);
+const FEED=[
+ ['co','Тестируем тариф «Старт Бизнес». Клиенты, первое впечатление?'],
+ ['a','4 900 ₸ в месяц для меня ощутимо. Три бесплатных месяца приятно, но потом это почти 59 тысяч в год только за счёт.'],
+ [0,'Уточню: 4 900 × 12 = 58 800 ₸ в год, без комиссий за переводы и снятие. В материалах эта сумма не показана.'],
+ ['e','10 бесплатных переводов — только при остатке от 300 000 ₸. В начале месяца у меня меньше, значит, по факту плачу 250 ₸ за каждый.'],
+ [1,'Это главный риск: на рынке есть пакеты для ИП без условий по остатку. Ценовые клиенты будут сравнивать именно эту строку.'],
+ ['d','Эквайринг 1,9% — главная строка расходов кофейни. Порог 3 млн для 1,5% мне недоступен, у меня около 2 млн в месяц.'],
+ ['t','А мне нравится: счёт онлайн за 15 минут, карта бесплатно. Если приложение удобное — я за.'],
+ ['s','Түсініксіз жерлері көп. Что значит «среднемесячный остаток»? И почему банк может поменять тарифы за 10 дней?'],
+ [2,'Согласна: 4 формулировки клиент не поймёт без менеджера. Предложила простые замены, они в отчёте.'],
+ [3,'Условие по остатку напечатано сноской. Рекомендую поднять его в основную таблицу рядом с бесплатными переводами.'],
+ ['co','Итог: тариф привлекателен для онлайн-ИП, но абонплата и условие по остатку отталкивают 3 из 5 клиентов. Предлагаю проверить вариант без условия по остатку.']
+];
+function msgHTML(m){
+  if(m[0]==='co')return `<div class="msg co"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div class="bub"><div class="who">Координатор</div>${m[1]}</div></div>`;
+  if(typeof m[0]==='number'){const e=E[m[0]];return `<div class="msg ex">${eav(e)}<div class="bub"><div class="who">${e.n}</div>${m[1]}</div></div>`}
+  const p=by(m[0]);return `<div class="msg">${av(p)}<div class="bub"><div class="who">${p.n} · ${p.r}</div>${m[1]}</div></div>`;
+}
+function feed(){
+  fed=true;const f=$('#feed');f.innerHTML='';
+  if(reduce){f.innerHTML=FEED.map(msgHTML).join('');return}
+  let i=0;const typ=document.createElement('div');typ.className='typing';
+  const next=()=>{if(i>=FEED.length){typ.remove();return}typ.textContent='печатает…';f.appendChild(typ);
+    setTimeout(()=>{typ.remove();f.insertAdjacentHTML('beforeend',msgHTML(FEED[i++]));f.scrollTop=f.scrollHeight;setTimeout(next,350)},700)};
+  next();
+}
+const QL=['Что бы вас убедило?','Что непонятно?','С чем сравниваете?'];
+let cur=null;
+$('#pick').innerHTML=C.map(p=>`<button class="chip" aria-pressed="false" data-p="${p.id}">${p.n}</button>`).join('');
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=by(b.dataset.p);
+  $('#pick').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  $('#qs').innerHTML=QL.map((q,i)=>`<button class="chip" aria-pressed="false" data-q="${i}">${q}</button>`).join('');
+  $('#ans').innerHTML=`<span class="mut">${cur.n}, ${cur.r}. Выберите вопрос.</span>`});
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!cur)return;
+  $('#qs').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  $('#ans').innerHTML=`<div class="who mut" style="font-size:13px">${cur.n}</div>${cur.a[+b.dataset.q]}`});
+
+/* report */
+$('#obj').innerHTML=OBJ.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%;background:var(--${o[2]})"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
+$('#plus').innerHTML=PLUS.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
+$('#rew').innerHTML=REW.map(r=>`<div class="rw"><s>${r[0]}</s><em>${r[1]}</em></div>`).join('');
+$('#ques').innerHTML=QUES.map(q=>`<li>${q}</li>`).join('');
+$('#recs').innerHTML=RECS.map(q=>`<li>${q}</li>`).join('');
+let mat='faq';const showMat=()=>{$('#mat').textContent=MAT[mat];document.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===mat))};showMat();
+document.querySelectorAll('[data-mat]').forEach(b=>b.addEventListener('click',()=>{mat=b.dataset.mat;showMat()}));
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAT[mat]);$('#copy').textContent='Скопировано'}catch(e){$('#copy').textContent='Не удалось'}setTimeout(()=>$('#copy').textContent='Копировать',1600)});
+
+/* what-if */
+const val={...BASE};
+const score=(p,v)=>{const w=p.w;const d=-w.fee*(v.fee-BASE.fee)/1000-w.acq*(v.acq-BASE.acq)*10-w.bal*(v.bal-BASE.bal)/100000-w.cash*(v.cash-BASE.cash)*10+w.free*(v.free-BASE.free)/5;return Math.max(5,Math.min(95,Math.round(p.s+d)))};
+const avg=v=>Math.round(C.reduce((a,p)=>a+score(p,v),0)/C.length);
+$('#sliders').innerHTML=SL.map(s=>`<div class="sl"><div class="l"><label for="s-${s.k}" style="margin:0;color:var(--ink)">${s.l}</label><b id="o-${s.k}"></b></div><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}" value="${s.v}"></div>`).join('');
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" aria-pressed="${i===0}" data-pr="${i}">${p[0]}</button>`).join('');
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;Object.assign(val,BASE,PRESETS[+b.dataset.pr][1]);
+  SL.forEach(s=>$('#s-'+s.k).value=val[s.k]);$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderWI()});
+SL.forEach(s=>$('#s-'+s.k).addEventListener('input',e=>{val[s.k]=+e.target.value;$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));renderWI()}));
+const sign=d=>d>0?'+'+d:d===0?'0':'−'+Math.abs(d);
+function renderWI(){
+  SL.forEach(s=>$('#o-'+s.k).textContent=s.u(val[s.k]));
+  const rows=C.map(p=>{const was=p.s,now=score(p,val);return {p,was,now,d:now-was}});
+  $('#dbs').innerHTML=rows.map(r=>{const lo=Math.min(r.was,r.now),hi=Math.max(r.was,r.now);const q=r.p.q[r.now<45?0:r.now<65?1:2];
+    return `<div class="db"><div><b>${r.p.n}</b><small class="mut" style="display:block;font-size:13px">${r.p.t}</small></div>
+    <div><div class="trk"><div class="seg" style="left:${lo}%;width:${hi-lo}%;background:${r.d>=0?'var(--ok)':'var(--bad)'};opacity:.5"></div><div class="dot was" style="left:${r.was}%"></div><div class="dot now" style="left:${r.now}%"></div></div><div class="quote">«${q}»</div></div>
+    <div class="dl ${r.d>0?'up':r.d<0?'dn':'mut'}">${sign(r.d)}</div></div>`}).join('');
+  const a0=avg(BASE),a1=avg(val),d=a1-a0;
+  $('#avgNow').textContent=a1;$('#avgWas').textContent=a0;$('#avgD').textContent=d?sign(d):'';$('#avgD').className='dl '+(d>0?'up':d<0?'dn':'');
+  const changed=SL.filter(s=>val[s.k]!==BASE[s.k]);
+  if(!changed.length){$('#verdict').textContent='Это базовый тариф. Измените параметр или выберите готовый вариант — пересчитаю реакцию всех клиентов.';return}
+  const best=[...rows].sort((x,y)=>y.d-x.d)[0],worst=[...rows].sort((x,y)=>x.now-y.now)[0];
+  const likes=rows.filter(r=>r.now>=65).length;
+  $('#verdict').textContent=`Изменено: ${changed.map(s=>s.l.toLowerCase()+' '+s.u(val[s.k])).join(', ')}. `+
+   (best.d>0?`Сильнее всего выросла реакция у клиента «${best.p.n}» (${sign(best.d)}). `:'Ни у кого из клиентов интерес не вырос. ')+
+   `Готовы подключиться ${likes} из 5. Самый низкий интерес у клиента «${worst.p.n}» (${worst.now}): «${worst.p.q[worst.now<45?0:worst.now<65?1:2]}»`;
+}
+renderWI();
+
+go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
