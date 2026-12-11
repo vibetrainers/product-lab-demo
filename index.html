@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Product Lab — виртуальная фокус-группа</title>
-<meta name="claude:search" content="Кликабельный прототип Product Lab для МСБ, розницы и транзакционного бизнеса: реакция клиентов на банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, круглый стол, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
+<meta name="claude:search" content="Кликабельный прототип Product Lab для МСБ, розницы и транзакционного бизнеса: реакция клиентов на банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, опрос клиентов, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -102,6 +102,33 @@ path.ln.ok{stroke:rgba(139,108,255,.75);stroke-width:2}
 .typing{font-size:14px;color:var(--mut);padding-left:52px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 [hidden]{display:none!important}
+.seg{display:inline-flex;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:rgba(139,108,255,.2);border:1px solid rgba(139,108,255,.5);color:#ddd5ff;white-space:nowrap;vertical-align:middle;margin-left:6px}
+.qbar{margin-bottom:16px}
+.survey{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.sv{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid rgba(130,145,255,.12);animation:in .4s ease both}
+.sv:first-child{border-top:0}
+.sv .nm{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.sv .nm .seg{margin-left:4px}
+.sv .ix{font-size:13px;font-weight:600;margin-left:auto;white-space:nowrap}
+.sv .an{margin-top:8px;padding:10px 14px;border-radius:12px;background:rgba(30,34,80,.55);border:1px solid var(--line);font-size:15px}
+.sv .an.ex{background:rgba(56,214,245,.07);border-color:rgba(56,214,245,.3)}
+.sv .an.co{background:linear-gradient(135deg,rgba(56,214,245,.14),rgba(139,108,255,.22));border-color:rgba(139,108,255,.55)}
+.sv .an.fl{animation:fl .9s ease}
+@keyframes fl{from{border-color:var(--cy);box-shadow:0 0 18px rgba(56,214,245,.45)}}
+.sco{margin-top:6px;border-top:1px solid var(--line)}
+.rtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 4px}
+.fold{padding:0;margin-top:12px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:18px 22px;min-height:44px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h3{margin:0}
+.fold>summary .cnt{color:var(--mut);font-size:14px;margin-left:auto;flex:1 1 220px;text-align:right}
+.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--cy);border-bottom:2px solid var(--cy);transform:rotate(45deg);flex:none;transition:transform .2s;margin:0 4px 4px 6px}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.fold>summary:hover h3{color:var(--cy)}
+.fold>summary:focus-visible{outline:2px solid var(--cy);outline-offset:-2px;border-radius:20px}
+.fold .fb{padding:0 22px 22px}
+@media(max-width:860px){.survey{grid-template-columns:minmax(0,1fr)}.fold>summary .cnt{text-align:left;margin-left:0}}
+
 .hbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:150px}
 .hbars div{display:grid;gap:6px;justify-items:center;align-self:end;font-size:13px;color:var(--mut)}
 .hbars i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cy),var(--vi))}
@@ -245,7 +272,7 @@ td.v{white-space:normal;min-width:8.5em}
 </section>
 
 <section id="agents">
-  <div class="head"><div><h2>Агенты проверяют продукт</h2><p class="mut" id="agStatus">Координатор раздаёт задачи…</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rerun">Перезапустить</button><button class="btn pri" data-go="table">Круглый стол <span aria-hidden="true">→</span></button></div></div>
+  <div class="head"><div><h2>Агенты проверяют продукт</h2><p class="mut" id="agStatus">Координатор раздаёт задачи…</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rerun">Перезапустить</button><button class="btn pri" data-go="table">Опрос клиентов <span aria-hidden="true">→</span></button></div></div>
   <div class="graph" id="graph">
     <svg id="lines" aria-hidden="true"></svg>
     <div class="col"><h3>Виртуальные клиенты</h3><div class="col" id="colC"></div></div>
@@ -258,15 +285,11 @@ td.v{white-space:normal;min-width:8.5em}
 </section>
 
 <section id="table">
-  <div class="head"><div><h2>Круглый стол: клиенты спорят, эксперты отвечают</h2><p class="mut">Обсуждение собирает координатор. Справа можно задать вопрос любому клиенту.</p></div><button class="btn pri" data-go="report">Отчёт <span aria-hidden="true">→</span></button></div>
-  <div class="table">
-    <div class="glass"><div class="feed" id="feed" aria-live="polite"></div></div>
-    <div class="glass">
-      <div class="kicker">Спросить клиента</div>
-      <div class="chips" id="pick"></div>
-      <div class="chips" id="qs" style="margin-top:14px"></div>
-      <div class="ans" id="ans"><span class="mut">Выберите клиента и вопрос.</span></div>
-    </div>
+  <div class="head"><div><h2>Опрос: что ответили клиенты и что нашли эксперты</h2><p class="mut">Каждый клиент отвечает на одни и те же вопросы отдельно — это опрос, а не обсуждение. Выберите вопрос: слева обновятся ответы всех клиентов, справа — выводы экспертов.</p></div><button class="btn pri" data-go="report">Отчёт <span aria-hidden="true">→</span></button></div>
+  <div class="chips qbar" id="qbar" role="group" aria-label="Вопрос опроса"></div>
+  <div class="survey">
+    <div class="glass"><div class="kicker" id="sCk">Клиенты · ответы на вопрос</div><div id="sC" aria-live="polite"></div></div>
+    <div class="glass"><div class="kicker">Эксперты · выводы по продукту</div><div id="sE"></div><div class="sco" id="sCo"></div></div>
   </div>
 </section>
 
@@ -278,22 +301,17 @@ td.v{white-space:normal;min-width:8.5em}
     <div class="glass kpi"><b id="kObj"></b><span id="kObjL"></span></div>
     <div class="glass kpi"><b id="kRew"></b><span id="kRewL"></span></div>
   </div>
-  <div class="grid2">
-    <div class="glass"><h3 style="margin-bottom:12px">Возражения <span class="mut" style="font-weight:500">· сколько клиентов назвали</span></h3><div id="obj"></div></div>
-    <div class="glass"><h3 style="margin-bottom:12px">Что нравится</h3><div id="plus"></div></div>
-  </div>
-  <div class="grid2" style="margin-top:20px">
-    <div class="glass"><h3 style="margin-bottom:6px">Непонятные формулировки</h3><p class="mut" style="font-size:14px;margin-bottom:6px">Было → предлагает редактор понятности</p><div id="rew"></div></div>
-    <div class="glass"><h3 style="margin-bottom:12px">Вопросы, которые зададут клиенты</h3><ul class="q" id="ques"></ul></div>
-  </div>
-  <div class="grid2" style="margin-top:20px">
-    <div class="glass"><h3 style="margin-bottom:12px">Что изменить и протестировать</h3><ul class="q" id="recs"></ul></div>
-    <div class="glass"><h3 style="margin-bottom:12px">Готовые материалы</h3>
+  <div class="rtools"><button class="btn" id="foldAll">Развернуть всё</button><button class="btn pri" id="dl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg>Скачать отчёт (Word)</button><span class="mut" style="font-size:13px">Нажмите на раздел, чтобы раскрыть</span></div>
+  <details class="glass fold" open><summary><h3>Возражения</h3><span class="cnt" id="cObj"></span></summary><div class="fb"><p class="mut" style="font-size:14px;margin-bottom:6px">Сколько клиентов назвали</p><div id="obj"></div></div></details>
+  <details class="glass fold"><summary><h3>Что нравится</h3><span class="cnt" id="cPlus"></span></summary><div class="fb"><div id="plus"></div></div></details>
+  <details class="glass fold"><summary><h3>Непонятные формулировки</h3><span class="cnt" id="cRew"></span></summary><div class="fb"><p class="mut" style="font-size:14px;margin-bottom:6px">Было → предлагает редактор понятности</p><div id="rew"></div></div></details>
+  <details class="glass fold"><summary><h3>Вопросы, которые зададут клиенты</h3><span class="cnt" id="cQues"></span></summary><div class="fb"><ul class="q" id="ques"></ul></div></details>
+  <details class="glass fold"><summary><h3>Что изменить и протестировать</h3><span class="cnt" id="cRecs"></span></summary><div class="fb"><ul class="q" id="recs"></ul></div></details>
+  <details class="glass fold"><summary><h3>Готовые материалы</h3><span class="cnt">FAQ для колл-центра и ответы на возражения</span></summary><div class="fb">
       <div class="tabs"><button class="chip" aria-pressed="true" data-mat="faq">FAQ для колл-центра</button><button class="chip" aria-pressed="false" data-mat="obj">Ответы на возражения</button><button class="btn" id="copy" style="margin-left:auto">Копировать</button></div>
-      <pre class="mat" id="mat"></pre></div>
-  </div>
-  <div class="hist">
-    <div class="head" style="margin:40px 0 18px"><div><h2>Аналитика по всем проверкам</h2><p class="mut">История проверок и запусков всех направлений: как менялся интерес клиентов после доработки условий и совпал ли прогноз с фактом. <span class="tag" style="margin:0">Пример: данные условные</span></p></div><div class="chips" id="hF"></div></div>
+      <pre class="mat" id="mat"></pre></div></details>
+  <details class="glass fold hist"><summary><h3>Аналитика по всем проверкам</h3><span class="cnt">история проверок и запусков всех направлений</span></summary><div class="fb">
+    <div class="head" style="margin:0 0 18px"><div><p class="mut">История проверок и запусков всех направлений: как менялся интерес клиентов после доработки условий и совпал ли прогноз с фактом. <span class="tag" style="margin:0">Пример: данные условные</span></p></div><div class="chips" id="hF"></div></div>
     <div class="kpis" id="hK"></div>
     <div class="grid2">
       <div class="glass"><h3 style="margin-bottom:4px">Интерес клиентов: первая версия → после доработки</h3><p class="mut" style="font-size:14px;margin-bottom:6px">Серая точка — первая проверка, голубая — финальная версия условий</p><div id="hD"></div></div>
@@ -301,7 +319,7 @@ td.v{white-space:normal;min-width:8.5em}
         <h3 style="margin:22px 0 12px">Проверок по месяцам</h3><div class="hbars" id="hM"></div></div>
     </div>
     <div class="glass scroll" style="margin-top:20px"><h3 style="margin-bottom:10px">История проверок</h3><table class="stack"><thead><tr><th>Месяц</th><th>Направление</th><th>Продукт</th><th>Версий</th><th>Интерес</th><th>Решение</th><th>Факт после запуска</th></tr></thead><tbody id="hT"></tbody></table></div>
-  </div>
+  </div></details>
 </section>
 
 <section id="whatif">
@@ -385,7 +403,7 @@ const $=s=>document.querySelector(s);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
 const pct=v=>(+v).toFixed(1).replace('.',',')+'%';
 const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return n+' '+(a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2])};
-const STEPS=[['upload','Старт'],['parse','Разбор'],['agents','Агенты'],['table','Круглый стол'],['report','Отчёт'],['whatif','Что, если?'],['effect','Эффект']];
+const STEPS=[['upload','Старт'],['parse','Разбор'],['agents','Агенты'],['table','Опрос'],['report','Отчёт'],['whatif','Что, если?'],['effect','Эффект']];
 const IC={doc:'M4 6h16M4 12h10M4 18h7',bar:'M4 20V10M10 20V4M16 20v-7M22 20H2',pen:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 const D={
 msb:{key:'msb',name:'МСБ',full:'Малый и средний бизнес',icon:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
@@ -732,16 +750,14 @@ function setDir(k){
   timers.forEach(clearTimeout);timers=[];feedT.forEach(clearTimeout);feedT=[];
   ran=false;fed=false;
   resetUpload();
-  $('#listC').innerHTML=d.C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b><small>${p.r} · ${p.t}</small></div></div>`).join('');
+  $('#listC').innerHTML=d.C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b> ${segB(p)}<small>${p.r} · ${p.t}</small></div></div>`).join('');
   $('#listE').innerHTML=d.E.map(e=>`<div class="ag">${eav(e)}<div><b>${e.n}</b><small>${e.r}</small></div></div>`).join('');
   $('#pcT').textContent=d.prod.t;$('#pcS').textContent=d.prod.s;
-  $('#colC').innerHTML=d.C.map(p=>cardHTML('c-'+p.id,p.n,p.t,p.f,av(p))).join('');
+  $('#colC').innerHTML=d.C.map(p=>cardHTML('c-'+p.id,p.n+' '+segB(p),p.r+' · '+p.t,p.f,av(p))).join('');
   $('#colE').innerHTML=d.E.map((e,i)=>cardHTML('e-'+i,e.n,e.r,e.f,eav(e))).join('');
   agentIds=[...d.C.map(p=>'c-'+p.id),...d.E.map((e,i)=>'e-'+i)];
   $('#coordSt').textContent='ожидает';$('#coordBar').style.transition='none';$('#coordBar').style.width='0';
-  $('#feed').innerHTML='';cur=null;
-  $('#pick').innerHTML=d.C.map(p=>`<button class="chip" aria-pressed="false" data-p="${p.id}">${p.n}</button>`).join('');
-  $('#qs').innerHTML='';$('#ans').innerHTML='<span class="mut">Выберите клиента и вопрос.</span>';
+  sq=0;
   renderReport();initWI();renderParse();if(typeof renderHist==='function')renderHist();
   if(curSec==='agents'){run();requestAnimationFrame(drawLines)}
   if(curSec==='table')feed();
@@ -818,6 +834,8 @@ function renderParse(){
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* agents */
+const SEG={a:'ИП',e:'ТОО',d:'ТОО',t:'ИП',s:'ИП',ar:'Наёмный сотрудник',nu:'Самозанятый',gu:'Бюджетник',da:'Наёмный сотрудник',ma:'Студент',zh:'Физлицо',al:'Физлицо',arm:'ИП',sa:'Физлицо',ba:'Пенсионер'};
+const segB=p=>SEG[p.id]?`<span class="seg">${SEG[p.id]}</span>`:'';
 const cardHTML=(id,head,sub,find,avh)=>`<div class="card" id="${id}"><div class="top">${avh}<div><b>${head}</b><small>${sub}</small></div><span class="st">в очереди</span></div><div class="prog"><i></i></div><div class="find">${find}</div></div>`;
 let agentIds=[];
 function drawLines(){
@@ -850,30 +868,22 @@ function run(){
 }
 $('#rerun').addEventListener('click',run);
 
-/* round table */
-let feedT=[];
-function msgHTML(m){
-  if(m[0]==='co')return `<div class="msg co"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div class="bub"><div class="who">Координатор</div>${m[1]}</div></div>`;
-  if(typeof m[0]==='number'){const e=d.E[m[0]];return `<div class="msg ex">${eav(e)}<div class="bub"><div class="who">${e.n}</div>${m[1]}</div></div>`}
-  const p=by(m[0]);return `<div class="msg">${av(p)}<div class="bub"><div class="who">${p.n} · ${p.r}</div>${m[1]}</div></div>`;
+/* survey */
+let feedT=[],sq=0;
+const SQ=['Первое впечатление','Что бы вас убедило?','Что непонятно?','С чем сравниваете?'];
+const ixc=v=>v<45?'var(--bad)':v<65?'var(--warn)':'var(--ok)';
+function ansOf(p,q){if(q>0)return p.a[q-1];const m=d.FEED.find(x=>x[0]===p.id);return m?m[1]:p.f.replace(/^«|»$/g,'')}
+function renderSurvey(anim){
+  $('#qbar').innerHTML=SQ.map((q,i)=>`<button class="chip" aria-pressed="${i===sq}" data-sq="${i}">${q}</button>`).join('');
+  $('#sCk').textContent='Клиенты · «'+SQ[sq]+'»';
+  $('#sC').innerHTML=d.C.map((p,i)=>`<div class="sv"${anim?` style="animation-delay:${i*.12}s"`:''}>${av(p)}<div><div class="nm"><b>${p.n}</b>${segB(p)}<span class="ix" style="color:${ixc(p.s)}">интерес ${p.s}</span></div><small class="mut" style="display:block;font-size:13px">${p.r} · ${p.t}</small><div class="an${anim?'':' fl'}">«${ansOf(p,sq).replace(/^«|»$/g,'')}»</div></div></div>`).join('');
+  if(!anim)return;
+  $('#sE').innerHTML=d.E.map((e,i)=>{const m=d.FEED.find(x=>x[0]===i);return `<div class="sv" style="animation-delay:${.6+i*.12}s">${eav(e)}<div><b>${e.n}</b><small class="mut" style="display:block;font-size:13px">${e.r}</small><div class="an ex">${m?m[1]:e.f}</div></div></div>`}).join('');
+  const co=[...d.FEED].reverse().find(x=>x[0]==='co');
+  $('#sCo').innerHTML=co?`<div class="sv" style="animation-delay:1.2s"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div><b>Координатор</b><small class="mut" style="display:block;font-size:13px">Итог опроса</small><div class="an co">${co[1]}</div></div></div>`:'';
 }
-function feed(){
-  fed=true;feedT.forEach(clearTimeout);feedT=[];const f=$('#feed');f.innerHTML='';const F=d.FEED;
-  if(reduce){f.innerHTML=F.map(msgHTML).join('');return}
-  let i=0;const typ=document.createElement('div');typ.className='typing';
-  const next=()=>{if(i>=F.length){typ.remove();return}typ.textContent='печатает…';f.appendChild(typ);
-    feedT.push(setTimeout(()=>{typ.remove();f.insertAdjacentHTML('beforeend',msgHTML(F[i++]));f.scrollTop=f.scrollHeight;feedT.push(setTimeout(next,350))},700))};
-  next();
-}
-const QL=['Что бы вас убедило?','Что непонятно?','С чем сравниваете?'];
-let cur=null;
-$('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=by(b.dataset.p);
-  $('#pick').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
-  $('#qs').innerHTML=QL.map((q,i)=>`<button class="chip" aria-pressed="false" data-q="${i}">${q}</button>`).join('');
-  $('#ans').innerHTML=`<span class="mut">${cur.n}, ${cur.r}. Выберите вопрос.</span>`});
-$('#qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||!cur)return;
-  $('#qs').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
-  $('#ans').innerHTML=`<div class="who mut" style="font-size:13px">${cur.n}</div>${cur.a[+b.dataset.q]}`});
+function feed(){fed=true;renderSurvey(!reduce)}
+$('#qbar').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;sq=+b.dataset.sq;renderSurvey(false)});
 
 /* report */
 let mat='faq';
@@ -890,12 +900,45 @@ function renderReport(){
   $('#rew').innerHTML=d.REW.map(r=>`<div class="rw"><s>${r[0]}</s><em>${r[1]}</em></div>`).join('');
   $('#ques').innerHTML=d.QUES.map(q=>`<li>${q}</li>`).join('');
   $('#recs').innerHTML=d.RECS.map(q=>`<li>${q}</li>`).join('');
+  const first=x=>esc(String(x)).replace(/&lt;[^&]*&gt;/g,'');
+  $('#cObj').textContent=pl(d.OBJ.length,['возражение','возражения','возражений'])+' · главное: '+d.OBJ[0][0];
+  $('#cPlus').textContent=pl(d.PLUS.length,['пункт','пункта','пунктов'])+' · '+d.PLUS[0][0];
+  $('#cRew').textContent=pl(d.REW.length,['формулировка','формулировки','формулировок'])+' переписаны простым языком';
+  $('#cQues').textContent=pl(d.QUES.length,['вопрос','вопроса','вопросов']);
+  $('#cRecs').textContent=pl(d.RECS.length,['рекомендация','рекомендации','рекомендаций']);
   showMat();
 }
 const showMat=()=>{$('#mat').textContent=d.MAT[mat];document.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===mat))};
 document.querySelectorAll('[data-mat]').forEach(b=>b.addEventListener('click',()=>{mat=b.dataset.mat;showMat()}));
 $('#copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(d.MAT[mat]);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=d.MAT[mat];document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}$('#copy').textContent=ok?'Скопировано':'Выделите текст вручную';setTimeout(()=>$('#copy').textContent='Копировать',1600)});
 
+
+/* report: fold + download */
+const folds=()=>[...document.querySelectorAll('#report details.fold')];
+const syncFold=()=>{$('#foldAll').textContent=folds().every(x=>x.open)?'Свернуть всё':'Развернуть всё'};
+$('#foldAll').addEventListener('click',()=>{const o=!folds().every(x=>x.open);folds().forEach(x=>x.open=o);syncFold()});
+folds().forEach(x=>x.addEventListener('toggle',syncFold));
+const tx=h=>{const t=document.createElement('div');t.innerHTML=h;return t.textContent};
+$('#dl').addEventListener('click',()=>{
+  const li=a=>'<ul>'+a.map(x=>`<li>${esc(tx(x))}</li>`).join('')+'</ul>';
+  const SQn=SQ.slice(1);
+  const h=`<html><head><meta charset="utf-8"><title>Отчёт Product Lab</title><style>body{font-family:Arial,sans-serif;font-size:11pt}h1{font-size:18pt}h2{font-size:14pt;margin-top:18pt}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top}table{border-collapse:collapse}</style></head><body>
+<h1>Отчёт Product Lab: ${esc(d.prod.t)}</h1><p>${esc($('#repP').textContent)}</p><h2>${esc(tx(d.head))}</h2>
+<p>Индекс интереса: ${esc($('#kAvg').textContent)} из 100. Скорее откажутся: ${esc($('#kRef').textContent)}.</p>
+<h2>Возражения</h2>${li(d.OBJ.map(o=>o[0]+' — '+o[1]+' из 5'))}
+<h2>Что нравится</h2>${li(d.PLUS.map(o=>o[0]+' — '+o[1]+' из 5'))}
+<h2>Непонятные формулировки</h2><table><tr><th>Было</th><th>Предлагаем</th></tr>${d.REW.map(x=>`<tr><td>${esc(tx(x[0]))}</td><td>${esc(tx(x[1]))}</td></tr>`).join('')}</table>
+<h2>Вопросы клиентов</h2>${li(d.QUES)}
+<h2>Что изменить и протестировать</h2>${li(d.RECS)}
+<h2>Ответы клиентов</h2><table><tr><th>Клиент</th>${SQ.map(q=>`<th>${q}</th>`).join('')}</tr>${d.C.map(p=>`<tr><td>${esc(p.n)}, ${esc(SEG[p.id]||'')}<br>${esc(p.r)}</td>${SQ.map((q,i)=>`<td>${esc(tx(ansOf(p,i)))}</td>`).join('')}</tr>`).join('')}</table>
+<h2>Выводы экспертов</h2>${li(d.E.map(e=>e.n+': '+tx(e.f)))}
+<h2>FAQ для колл-центра</h2><pre style="white-space:pre-wrap;font-family:Arial">${esc(d.MAT.faq)}</pre>
+<h2>Ответы на возражения</h2><pre style="white-space:pre-wrap;font-family:Arial">${esc(d.MAT.obj)}</pre>
+<p style="color:#888">Демо Product Lab: продукт и ответы условные.</p></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+h],{type:'application/msword'}));
+  a.download='Отчёт Product Lab — '+d.prod.t.replace(/[«»"]/g,'')+'.doc';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+});
 /* what-if */
 let val={},BASE={};
 const score=(p,v)=>{let x=p.s;d.SL.forEach(s=>{x+=(p.w[s.k]||0)*s.g*(v[s.k]-s.v)/s.nm});return Math.max(5,Math.min(95,Math.round(x)))};
