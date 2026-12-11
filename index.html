@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Product Lab — демо по трём направлениям</title>
+<title>Product Lab — виртуальная фокус-группа</title>
 <meta name="claude:search" content="Кликабельный прототип Product Lab для МСБ, розницы и транзакционного бизнеса: реакция клиентов на банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, круглый стол, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -171,6 +171,8 @@ td.v{white-space:normal;min-width:8.5em}
 .stage ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 .erow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,110px);gap:16px;align-items:center;padding:8px 0;border-top:1px solid rgba(130,145,255,.12)}
 .erow:first-of-type{border-top:0}
+.sum{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid rgba(56,214,245,.4);background:rgba(56,214,245,.07);font-size:15px;line-height:1.6}
+.sum b{font:800 18px Manrope,sans-serif;white-space:nowrap}
 .erow .r{font:700 16px Manrope,sans-serif;text-align:right;white-space:nowrap}
 .erow small{display:block;color:var(--mut);font-size:13px}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:6px}
@@ -193,13 +195,13 @@ td.v{white-space:normal;min-width:8.5em}
 <p class="note">Демо: продукты вымышленные. Разбор условий работает на любом тексте, «Что, если?» пересчитывает реакцию по модели, реплики агентов в демо прописаны заранее. Оценки модельные, не прогноз продаж.</p>
 
 <section id="upload">
-  <div class="head"><div><h1>Узнайте, что скажут клиенты, <span class="grad">за минуты, а не за недели</span></h1><p class="mut">Для МСБ, розницы и транзакционного бизнеса. Команда ИИ-агентов разбирает условия, моделирует реакцию клиентов, находит возражения и собирает отчёт с рекомендациями.</p></div></div>
+  <div class="head"><div><h1>Узнайте, что скажут клиенты, <span class="grad">за минуты, а не за недели</span></h1><p class="mut">Для любого продукта банка, в демо — примеры для МСБ, розницы и транзакционного бизнеса. Команда ИИ-агентов разбирает условия, моделирует реакцию клиентов, находит возражения и собирает отчёт с рекомендациями.</p></div></div>
   <div class="psr">
-    <div class="glass"><div class="k"><i>1</i>Проблема</div><p>Чтобы понять, что скажут клиенты о новом продукте или сервисе, какие будут возражения и что не понравится, команда тратит много времени. Каждое исследование — около недели и 300 тыс. – 1,5 млн ₸, а при смене условий всё начинается заново.</p></div>
-    <div class="glass"><div class="k"><i>2</i>Решение</div><p>Виртуальная фокус-группа: 5 клиентов-персон из сегментов направления и 4 агента-эксперта за минуты проверяют условия, а координатор сводит выводы.</p></div>
-    <div class="glass"><div class="k"><i>3</i>Результат</div><p>Отчёт с возражениями, переписанными формулировками, FAQ для колл-центра и сценариями «Что, если?» — продукт выходит понятнее, а бюджет исследований идёт туда, где они действительно нужны.</p></div>
+    <div class="glass"><div class="k"><i>1</i>Проблема</div><p>Чтобы узнать, что скажут клиенты, нужно исследование — около недели на каждое, а при смене условий всё начинается заново. Сроки запуска не ждут, поэтому продукты и изменения условий часто выходят на рынок без проверки на клиентах.</p></div>
+    <div class="glass"><div class="k"><i>2</i>Решение</div><p>Виртуальная фокус-группа: 5 клиентов-персон из нужных сегментов и 4 агента-эксперта проверяют условия за минуты, а координатор сводит выводы.</p></div>
+    <div class="glass"><div class="k"><i>3</i>Результат</div><p>Каждый запуск и каждое изменение условий проверены до выхода на рынок: возражения найдены, формулировки понятны, FAQ для колл-центра готов.</p></div>
   </div>
-  <div class="kicker">Выберите направление</div>
+  <div class="kicker">Примеры направлений</div>
   <div class="dirs" id="dirs"></div>
   <div class="grid2">
     <div class="glass">
@@ -292,36 +294,60 @@ td.v{white-space:normal;min-width:8.5em}
 </section>
 
 <section id="effect">
-  <div class="head"><div><h2>Эффект для банка и путь к внедрению</h2><p class="mut">Product Lab не заменяет исследования, а отсеивает слабые условия до них. Вводные по данным банка: бюджет от 16 млн ₸ в год, от 4 исследований в месяц, 300 тыс. – 1,5 млн ₸ и около недели на каждое.</p></div></div>
+  <div class="head"><div><h2>Каждый запуск — с проверкой на клиентах</h2><p class="mut">Сейчас проверка на клиентах — это исследование примерно на неделю, поэтому многие продукты и изменения условий выходят без неё. Product Lab проверяет условия за минуты. Он не заменяет глубокие исследования, а закрывает всё, что раньше уходило на рынок без проверки.</p></div></div>
   <div class="kpis">
-    <div class="glass kpi"><b class="grad" id="eSave"></b><span>экономия на исследованиях в год</span></div>
-    <div class="glass kpi"><b id="eTests"></b><span>исследований в год сейчас</span></div>
-    <div class="glass kpi"><b id="eWeeks"></b><span>недель исследований сэкономлено</span></div>
-    <div class="glass kpi"><b>3</b><span>направления на одной платформе</span></div>
+    <div class="glass kpi"><b class="grad">~1 мин</b><span>на проверку вместо ~1 недели</span></div>
+    <div class="glass kpi"><b id="eChecked"></b><span id="eCheckedL"></span></div>
+    <div class="glass kpi"><b id="eWeeks"></b><span>недель понадобилось бы, чтобы проверить все запуски исследованиями</span></div>
+    <div class="glass kpi"><b>10+</b><span>вариантов условий можно сравнить за одну встречу</span></div>
   </div>
   <div class="grid2">
     <div class="glass">
-      <h3 style="margin-bottom:12px">Калькулятор эффекта</h3>
-      <div class="sl"><div class="l"><label for="eCost" style="margin:0;color:var(--ink)">Средняя стоимость исследования</label><b id="oCost"></b></div><input type="range" id="eCost" min="300000" max="1500000" step="50000" value="350000"></div>
-      <div class="sl"><div class="l"><label for="eShare" style="margin:0;color:var(--ink)">Доля исследований, которые заменяет предварительный тест</label><b id="oShare"></b></div><input type="range" id="eShare" min="10" max="100" step="10" value="50"></div>
-      <p class="mut" style="font-size:14px;margin:6px 0 10px">Исследований в год по направлениям (сейчас от 48)</p>
+      <h3 style="margin-bottom:12px">Калькулятор времени</h3>
+      <div class="sl"><div class="l"><label for="eShare" style="margin:0;color:var(--ink)">Какая доля запусков сейчас проверяется на клиентах (допущение)</label><b id="oShare"></b></div><input type="range" id="eShare" min="0" max="100" step="10" value="30"></div>
+      <div class="sl"><div class="l"><label for="eWk" style="margin:0;color:var(--ink)">Недель на одно исследование</label><b id="oWk"></b></div><input type="range" id="eWk" min="1" max="4" step="1" value="1"></div>
+      <p class="mut" style="font-size:14px;margin:6px 0 10px">Запусков и изменений условий в год — примеры направлений</p>
       <div id="eRows"></div>
+      <div class="sum" id="eSum"></div>
     </div>
     <div class="glass">
       <h3 style="margin-bottom:12px">Одна проверка продукта</h3>
-      <div class="vs"><div><span class="mut" style="font-size:13px">Исследование сейчас</span><b>~1 неделя</b><span class="mut" style="font-size:13px">300 тыс. – 1,5 млн ₸, интервью или рекрутинговое агентство</span></div><div class="pl"><span class="mut" style="font-size:13px">Product Lab</span><b class="grad">~1 минута</b><span class="mut" style="font-size:13px">5 сегментов + 4 эксперта, любое число итераций</span></div></div>
-      <h3 style="margin:22px 0 10px">Почему это реализуемо в банке</h3>
+      <div class="vs"><div><span class="mut" style="font-size:13px">Исследование сейчас</span><b>~1 неделя</b><span class="mut" style="font-size:13px">Интервью или рекрутинговое агентство. Поменяли условия — ещё неделя</span></div><div class="pl"><span class="mut" style="font-size:13px">Product Lab</span><b class="grad">~1 минута</b><span class="mut" style="font-size:13px">5 клиентов + 4 эксперта. Поменяли условия — ещё минута</span></div></div>
+      <h3 style="margin:22px 0 10px">Что ещё это даёт</h3>
+      <ul class="q">
+        <li>Запуск не откладывается ради исследования: проверка помещается в рабочий день.</li>
+        <li>Два варианта условий сравниваются за минуты, на исследование выносится только лучший.</li>
+        <li>Продуктовый комитет получает отчёт вместе с материалами запуска.</li>
+        <li>Колл-центр готов с первого дня: FAQ и ответы на возражения уже есть.</li>
+        <li>Меньше переделок условий и жалоб после запуска.</li>
+        <li>Копится база знаний: какие условия и формулировки клиенты не принимают.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="glass">
+      <h3 style="margin-bottom:12px">Кто пользуется</h3>
+      <ul class="q">
+        <li>Продуктовые команды: розничные кредиты и карты, РКО и пакеты для бизнеса, платежи и переводы.</li>
+        <li>B2B-продажи и обслуживание бизнеса: проверка коммерческих предложений.</li>
+        <li>Маркетинг: понятность условий и сообщений до запуска кампании.</li>
+        <li>Руководители, которые принимают решение о запуске или изменении продукта.</li>
+      </ul>
+    </div>
+    <div class="glass">
+      <h3 style="margin-bottom:12px">Почему это реализуемо в банке</h3>
       <ul class="q">
         <li>Данные клиентов не покидают банк: персоны строятся на обезличенных сегментах, модель работает в закрытом контуре.</li>
-        <li>Владельцы — продуктовые команды МСБ, розницы и транзакционного бизнеса. Отчёт прикладывается к материалам продуктового комитета.</li>
+        <li>Не нужно обучать модель с нуля и подключать банковские системы: поведение персон задаётся инструкциями.</li>
         <li>Прогноз калибруется по факту: продажи, жалобы и вопросы в колл-центр после запуска.</li>
+        <li>Бюджет исследований остаётся на глубокие исследования там, где они действительно нужны.</li>
       </ul>
     </div>
   </div>
   <div class="grid3" style="margin-top:20px">
-    <div class="glass stage"><div class="when">Сейчас · MVP</div><h3>Работающий прототип</h3><ul><li>3 направления, 15 клиентов-персон, по 4 эксперта на направление</li><li>Разбор условий по любому тексту</li><li>Модель «Что, если?» и готовые материалы</li></ul></div>
-    <div class="glass stage"><div class="when">Пилот · 2–3 месяца</div><h3>Реальные продукты</h3><ul><li>LLM в закрытом контуре банка</li><li>Персоны из обезличенных сегментов CRM</li><li>2–3 запуска в каждом направлении, сравнение прогноза с фактом</li></ul></div>
-    <div class="glass stage"><div class="when">Масштаб</div><h3>Стандарт перед запуском</h3><ul><li>Этап «Проверка в Product Lab» до продуктового комитета</li><li>Библиотека персон по сегментам</li><li>Связка с жалобами и NPS для точности</li></ul></div>
+    <div class="glass stage"><div class="when">Сейчас · MVP</div><h3>Работающий прототип</h3><ul><li>Примеры по трём направлениям: 15 клиентов-персон и 4 эксперта</li><li>Разбор условий по любому тексту</li><li>Модель «Что, если?» и готовые материалы</li></ul></div>
+    <div class="glass stage"><div class="when">Пилот · 2–3 месяца</div><h3>Реальные продукты</h3><ul><li>LLM в закрытом контуре банка</li><li>Персоны из обезличенных сегментов CRM</li><li>Несколько реальных запусков, сравнение прогноза с фактом</li></ul></div>
+    <div class="glass stage"><div class="when">Масштаб</div><h3>Стандарт перед запуском</h3><ul><li>Этап «Проверка в Product Lab» до продуктового комитета</li><li>Библиотека персон под любой продукт банка</li><li>Связка с жалобами и NPS для точности</li></ul></div>
   </div>
 </section>
 </main>
@@ -843,15 +869,17 @@ function renderWI(){
 
 /* effect */
 const EN={msb:D.msb.eff.n,ret:D.ret.eff.n,trn:D.trn.eff.n};
-$('#eRows').innerHTML=ORDER.map(k=>`<div class="erow"><div><b>${D[k].full}</b><small>${D[k].eff.l}</small></div><input type="range" id="en-${k}" min="1" max="50" step="1" value="${EN[k]}" aria-label="${D[k].full}: продуктов в год"><div class="r" id="er-${k}"></div></div>`).join('');
-const mln=v=>(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн ₸';
+$('#eRows').innerHTML=ORDER.map(k=>`<div class="erow"><div><b>${D[k].full}</b><small>${D[k].eff.l}</small></div><input type="range" id="en-${k}" min="1" max="50" step="1" value="${EN[k]}" aria-label="${D[k].full}: запусков в год"><div class="r" id="er-${k}"></div></div>`).join('');
+const wk=n=>{const m=n%10,h=n%100;return m===1&&h!==11?'неделя':m>=2&&m<=4&&(h<12||h>14)?'недели':'недель'};
 function renderEff(){
-  const cost=+$('#eCost').value,share=+$('#eShare').value/100;
-  $('#oCost').textContent=fmt(cost)+' ₸';$('#oShare').textContent=Math.round(share*100)+'%';
-  let tests=0,save=0;
-  ORDER.forEach(k=>{const n=+$('#en-'+k).value;tests+=n;const s=n*share*cost;save+=s;$('#er-'+k).innerHTML=`${n} в год<small>≈ ${mln(s)}</small>`});
-  $('#eSave').textContent=mln(save);$('#eTests').textContent=tests;
-  $('#eWeeks').textContent=fmt(tests*share);
+  const share=+$('#eShare').value/100,w=+$('#eWk').value;
+  $('#oShare').textContent=Math.round(share*100)+'%';$('#oWk').textContent=w+' '+wk(w);
+  let tests=0,now=0;
+  ORDER.forEach(k=>{const n=+$('#en-'+k).value;tests+=n;const c=Math.round(n*share);now+=c;$('#er-'+k).innerHTML=`${n} в год<small>${n-c} без проверки</small>`});
+  $('#eChecked').textContent=tests+' из '+tests;
+  $('#eCheckedL').textContent='запусков с проверкой на клиентах, сейчас — около '+now;
+  $('#eWeeks').textContent=fmt(tests*w);
+  $('#eSum').innerHTML=`<b>${fmt(tests*w)} ${wk(tests*w)}</b> — чтобы проверить все ${tests} запусков исследованиями.<br><b class="grad">≈ ${tests} минут</b> — в Product Lab. Сейчас без проверки уходит около <b>${tests-now}</b> запусков в год.`;
 }
 document.querySelectorAll('#effect input[type=range]').forEach(i=>i.addEventListener('input',renderEff));
 renderEff();
