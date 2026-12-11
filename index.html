@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product Lab демо</title>
-<meta name="claude:search" content="Кликабельный прототип сервиса Product Lab: банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, круглый стол, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
 <meta name="robots" content="noindex,nofollow">
+<title>Product Lab — демо по трём направлениям</title>
+<meta name="claude:search" content="Кликабельный прототип Product Lab для МСБ, розницы и транзакционного бизнеса: реакция клиентов на банковский продукт проверяется на виртуальной фокус-группе ИИ-агентов. Пользователь загружает тариф, видит разбор условий, работу агентов-клиентов и агентов-экспертов, круглый стол, итоговый отчёт и сценарий «Что, если?» с ползунками. Тёмный интерфейс со стеклянными карточками и неоновыми линиями, похожий на SaaS-дашборд ИИ-автоматизации.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE  продуктовый SaaS-прототип для защиты на хакатоне, уверенный и технологичный
+/* VOICE  продуктовый SaaS-прототип, уверенный и технологичный
    IDEA   пульт лаборатории: продукт входит, команда ИИ-агентов его проверяет, выходит отчёт
    PICTURE схема агентов со светящимися связями, как поток автоматизации в референсе
    COLOUR ночной фон #060714, стеклянные панели, циан #38d6f5 и фиолет #8b6cff, статусы зелёный/янтарь/красный
@@ -52,15 +52,7 @@ section.on{display:block}
 .grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .drop{border:1.5px dashed rgba(56,214,245,.45);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;cursor:pointer;background:rgba(56,214,245,.05)}
-.drop:hover,.drop.over{background:rgba(56,214,245,.12);border-color:var(--cy)}
-.recog{display:grid;gap:8px;margin-top:16px}
-.recog div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
-.recog div::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);flex:none}
-.recog .run{color:var(--cy)}.recog .run::before{border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
-.recog .ok{color:var(--ink)}.recog .ok::before{background:var(--ok);border-color:var(--ok)}
-.empty{min-height:300px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut);background:rgba(5,6,18,.4)}
-.link{background:none;border:0;color:var(--cy);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:8px 0;min-height:44px}
-.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.drop:hover{background:rgba(56,214,245,.1)}
 .ic{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(56,214,245,.25),rgba(139,108,255,.35));border:1px solid rgba(140,170,255,.35)}
 .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 label{display:block;font-size:14px;color:var(--mut);margin:18px 0 8px}
@@ -153,29 +145,68 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px}
 @media(max-width:1000px){.graph{grid-template-columns:minmax(0,1fr);gap:18px}.graph>svg{display:none}.core{order:-1}}
 @media(max-width:860px){.grid2,.table,.wi,.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr) 56px}.db .trk{grid-column:1/-1;grid-row:2}.scale{padding:0}.row{grid-template-columns:minmax(0,1fr) 70px max-content}.rw{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}.feed{max-height:none}}
+@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr) 56px}.db .mid{grid-column:1/-1;grid-row:2}.scale{padding:0}.row{grid-template-columns:minmax(0,1fr) 70px max-content}.rw{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}.feed{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v2: направления, Проблема→Решение→Результат, эффект */
+td.v{white-space:normal;min-width:8.5em}
+.dsw{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(5,6,18,.55);flex:none}
+.dsw button{font:600 13px Inter,sans-serif;color:var(--mut);background:none;border:0;border-radius:999px;padding:8px 13px;min-height:38px;cursor:pointer;white-space:nowrap}
+.dsw button[aria-pressed=true]{background:linear-gradient(135deg,var(--cy),var(--vi));color:#05060f}
+.dsw button:focus-visible,.dcard:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.psr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.psr .glass{padding:18px 20px;position:relative}
+.psr .k{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.psr .k i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--cy),var(--vi));color:#05060f;font-size:12px}
+.psr p{font-size:15px;color:#dfe2ff}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.dcard{text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(44,50,120,.45),rgba(14,16,42,.7));display:flex;gap:14px;align-items:center;transition:border-color .3s,box-shadow .3s}
+.dcard:hover{border-color:rgba(56,214,245,.6)}
+.dcard[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 26px rgba(56,214,245,.28);background:linear-gradient(160deg,rgba(56,214,245,.14),rgba(139,108,255,.26))}
+.dcard b{display:block;font:700 17px Manrope,sans-serif}
+.dcard small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.tag{display:inline-flex;font-size:12px;font-weight:600;color:var(--cy);border:1px solid rgba(56,214,245,.4);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.sub{font-size:14px;color:var(--mut);margin:-8px 0 20px}
+.stage{display:grid;gap:10px}
+.stage .when{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cy)}
+.stage ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.erow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,110px);gap:16px;align-items:center;padding:8px 0;border-top:1px solid rgba(130,145,255,.12)}
+.erow:first-of-type{border-top:0}
+.erow .r{font:700 16px Manrope,sans-serif;text-align:right;white-space:nowrap}
+.erow small{display:block;color:var(--mut);font-size:13px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:6px}
+.vs div{padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(5,6,18,.5)}
+.vs b{display:block;font:800 24px Manrope,sans-serif}
+.vs .pl{border-color:rgba(56,214,245,.55);background:rgba(56,214,245,.08)}
+.bar{row-gap:6px;padding-block:10px 4px}.dsw{margin-left:auto}nav{order:3;flex-basis:100%;margin-inline:-12px}
+@media(max-width:600px){.dsw{width:100%;margin-left:0}.dsw button{flex:1;padding:8px 6px}}
+@media(max-width:860px){.psr,.dirs{grid-template-columns:minmax(0,1fr)}.erow{grid-template-columns:minmax(0,1fr) 100px}.erow input{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <div class="logo"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#05060f" stroke-width="2.4" stroke-linecap="round"><path d="M9 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L15 9V3M8 3h8M7 15h10"/></svg></i>Product Lab</div>
   <nav id="nav"></nav>
+  <div class="dsw" id="dsw" role="group" aria-label="Направление бизнеса"></div>
 </div></header>
 
 <main class="wrap">
-<p class="note">Демо-сценарий: тариф и банк вымышленные, ответы агентов заранее прописаны. Оценки — модельные, не прогноз продаж.</p>
+<p class="note">Демо: продукты вымышленные. Разбор условий работает на любом тексте, «Что, если?» пересчитывает реакцию по модели, реплики агентов в демо прописаны заранее. Оценки модельные, не прогноз продаж.</p>
 
 <section id="upload">
-  <div class="head"><div><h1>Проверьте продукт на <span class="grad">виртуальной аудитории</span> до запуска</h1><p class="mut">Загрузите тариф, презентацию или условия. Команда ИИ-агентов разберёт предложение, смоделирует реакцию клиентов и соберёт отчёт с рекомендациями.</p></div></div>
+  <div class="head"><div><h1>Узнайте, что скажут клиенты, <span class="grad">за минуты, а не за недели</span></h1><p class="mut">Для МСБ, розницы и транзакционного бизнеса. Команда ИИ-агентов разбирает условия, моделирует реакцию клиентов, находит возражения и собирает отчёт с рекомендациями.</p></div></div>
+  <div class="psr">
+    <div class="glass"><div class="k"><i>1</i>Проблема</div><p>Чтобы понять, что скажут клиенты о новом продукте или сервисе, какие будут возражения и что не понравится, команда тратит много времени. Каждое исследование — около недели и 300 тыс. – 1,5 млн ₸, а при смене условий всё начинается заново.</p></div>
+    <div class="glass"><div class="k"><i>2</i>Решение</div><p>Виртуальная фокус-группа: 5 клиентов-персон из сегментов направления и 4 агента-эксперта за минуты проверяют условия, а координатор сводит выводы.</p></div>
+    <div class="glass"><div class="k"><i>3</i>Результат</div><p>Отчёт с возражениями, переписанными формулировками, FAQ для колл-центра и сценариями «Что, если?» — продукт выходит понятнее, а бюджет исследований идёт туда, где они действительно нужны.</p></div>
+  </div>
+  <div class="kicker">Выберите направление</div>
+  <div class="dirs" id="dirs"></div>
   <div class="grid2">
     <div class="glass">
-      <div class="drop" id="drop"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div><b id="fname">Перетащите файл или нажмите, чтобы выбрать</b><small class="mut" style="display:block" id="fsub">PDF, Word, PowerPoint или текст</small></div></div>
+      <div class="drop" id="drop"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div><b id="fname"></b><small class="mut" style="display:block">PDF, Word, PowerPoint или текст · нажмите, чтобы выбрать другой файл</small></div></div>
       <input type="file" id="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" hidden>
-      <div class="recog" id="recog" hidden></div>
-      <label for="prod">Условия продукта</label>
-      <div class="empty" id="empty"><div>Здесь появятся условия после распознавания файла<br><button class="link" id="sample">или взять пример тарифа</button></div></div>
-      <textarea id="prod" hidden></textarea>
+      <label for="prod">Условия продукта — можно отредактировать или вставить свои</label>
+      <textarea id="prod" spellcheck="false"></textarea>
     </div>
     <div class="glass">
       <div class="kicker">Кто будет проверять</div>
@@ -183,23 +214,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <div id="listC"></div>
       <h3 style="margin:16px 0 6px">4 агента-эксперта и координатор</h3>
       <div id="listE"></div>
-      <div class="foot"><span class="mut" style="font-size:14px">Займёт около минуты</span><button class="btn pri" data-go="parse" id="launch" disabled>Запустить лабораторию <span aria-hidden="true">→</span></button></div>
+      <div class="foot"><span class="mut" style="font-size:14px">Займёт около минуты</span><button class="btn pri" data-go="parse">Запустить лабораторию <span aria-hidden="true">→</span></button></div>
     </div>
   </div>
 </section>
 
 <section id="parse">
-  <div class="head"><div><h2>Аналитик условий нашёл 8 параметров, 3 требуют внимания</h2><p class="mut">Все условия собраны в одну таблицу. Отмечено, что клиент может не заметить или понять неправильно.</p></div><button class="btn pri" data-go="agents">Передать агентам <span aria-hidden="true">→</span></button></div>
-  <div class="glass scroll"><table><thead><tr><th>Параметр</th><th>Значение</th><th>Оценка</th><th>Комментарий агента</th></tr></thead><tbody id="params"></tbody></table></div>
+  <div class="head"><div><h2 id="parseH"></h2><p class="mut" id="parseP"></p></div><button class="btn pri" data-go="agents">Передать агентам <span aria-hidden="true">→</span></button></div>
+  <div class="glass"><table><thead><tr><th>Параметр</th><th>Значение</th><th>Оценка</th><th>Комментарий агента</th></tr></thead><tbody id="params"></tbody></table></div>
 </section>
 
 <section id="agents">
-  <div class="head"><div><h2>Агенты проверяют тариф</h2><p class="mut" id="agStatus">Координатор раздаёт задачи…</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rerun">Перезапустить</button><button class="btn pri" data-go="table">Круглый стол <span aria-hidden="true">→</span></button></div></div>
+  <div class="head"><div><h2>Агенты проверяют продукт</h2><p class="mut" id="agStatus">Координатор раздаёт задачи…</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rerun">Перезапустить</button><button class="btn pri" data-go="table">Круглый стол <span aria-hidden="true">→</span></button></div></div>
   <div class="graph" id="graph">
     <svg id="lines" aria-hidden="true"></svg>
     <div class="col"><h3>Виртуальные клиенты</h3><div class="col" id="colC"></div></div>
     <div class="core">
-      <div class="card big" id="prodCard"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg></div><div><b>Тариф «Старт Бизнес»</b><small>РКО для ИП и малого бизнеса</small></div></div></div>
+      <div class="card big" id="prodCard"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg></div><div><b id="pcT"></b><small id="pcS"></small></div></div></div>
       <div class="card big" id="coord"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></div><div><b>Координатор</b><small id="coordSt">ожидает</small></div></div><div class="prog"><i id="coordBar"></i></div></div>
     </div>
     <div class="col"><h3>Агенты-эксперты</h3><div class="col" id="colE"></div></div>
@@ -220,12 +251,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 </section>
 
 <section id="report">
-  <div class="head"><div><h2>Онлайн-ИП тариф понравится, остальных отпугнут абонплата и условие по остатку</h2><p class="mut">Сводка координатора по 5 клиентам и 4 экспертам.</p></div><button class="btn pri" data-go="whatif">Проверить «Что, если?» <span aria-hidden="true">→</span></button></div>
+  <div class="head"><div><h2 id="repH"></h2><p class="mut" id="repP"></p></div><button class="btn pri" data-go="whatif">Проверить «Что, если?» <span aria-hidden="true">→</span></button></div>
   <div class="kpis">
-    <div class="glass kpi"><b class="grad" id="kAvg">48</b><span>индекс интереса из 100</span></div>
-    <div class="glass kpi"><b>3 из 5</b><span>клиентов скорее откажутся</span></div>
-    <div class="glass kpi"><b>5</b><span>возражений</span></div>
-    <div class="glass kpi"><b>4</b><span>непонятные формулировки</span></div>
+    <div class="glass kpi"><b class="grad" id="kAvg"></b><span>индекс интереса из 100</span></div>
+    <div class="glass kpi"><b id="kRef"></b><span>клиентов скорее откажутся</span></div>
+    <div class="glass kpi"><b id="kObj"></b><span id="kObjL"></span></div>
+    <div class="glass kpi"><b id="kRew"></b><span id="kRewL"></span></div>
   </div>
   <div class="grid2">
     <div class="glass"><h3 style="margin-bottom:12px">Возражения <span class="mut" style="font-weight:500">· сколько клиентов назвали</span></h3><div id="obj"></div></div>
@@ -244,7 +275,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 </section>
 
 <section id="whatif">
-  <div class="head"><div><h2>Что, если изменить условия?</h2><p class="mut">Двигайте параметры: агенты пересчитывают реакцию. Серая точка — базовый тариф, голубая — новый вариант.</p></div></div>
+  <div class="head"><div><h2>Что, если изменить условия?</h2><p class="mut">Двигайте параметры: модель пересчитывает реакцию каждого клиента. Серая точка — базовый вариант, голубая — новый.</p></div><button class="btn pri" data-go="effect">Эффект для банка <span aria-hidden="true">→</span></button></div>
   <div class="wi">
     <div class="glass">
       <div class="kicker">Готовые варианты</div>
@@ -252,21 +283,73 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <div id="sliders"></div>
     </div>
     <div class="glass">
-      <div class="avg"><b class="grad" id="avgNow">48</b><span class="mut">средний индекс интереса, было <span id="avgWas">48</span></span><span class="dl" id="avgD"></span></div>
+      <div class="avg"><b class="grad" id="avgNow"></b><span class="mut">средний индекс интереса, было <span id="avgWas"></span></span><span class="dl" id="avgD"></span></div>
       <div class="scale"><span>0</span><span>50</span><span>100</span></div>
       <div id="dbs"></div>
       <div class="msg co" style="margin-top:16px"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div class="bub"><div class="who">Координатор</div><div id="verdict"></div></div></div>
     </div>
   </div>
 </section>
-</main>
 
+<section id="effect">
+  <div class="head"><div><h2>Эффект для банка и путь к внедрению</h2><p class="mut">Product Lab не заменяет исследования, а отсеивает слабые условия до них. Вводные по данным банка: бюджет от 16 млн ₸ в год, от 4 исследований в месяц, 300 тыс. – 1,5 млн ₸ и около недели на каждое.</p></div></div>
+  <div class="kpis">
+    <div class="glass kpi"><b class="grad" id="eSave"></b><span>экономия на исследованиях в год</span></div>
+    <div class="glass kpi"><b id="eTests"></b><span>исследований в год сейчас</span></div>
+    <div class="glass kpi"><b id="eWeeks"></b><span>недель исследований сэкономлено</span></div>
+    <div class="glass kpi"><b>3</b><span>направления на одной платформе</span></div>
+  </div>
+  <div class="grid2">
+    <div class="glass">
+      <h3 style="margin-bottom:12px">Калькулятор эффекта</h3>
+      <div class="sl"><div class="l"><label for="eCost" style="margin:0;color:var(--ink)">Средняя стоимость исследования</label><b id="oCost"></b></div><input type="range" id="eCost" min="300000" max="1500000" step="50000" value="350000"></div>
+      <div class="sl"><div class="l"><label for="eShare" style="margin:0;color:var(--ink)">Доля исследований, которые заменяет предварительный тест</label><b id="oShare"></b></div><input type="range" id="eShare" min="10" max="100" step="10" value="50"></div>
+      <p class="mut" style="font-size:14px;margin:6px 0 10px">Исследований в год по направлениям (сейчас от 48)</p>
+      <div id="eRows"></div>
+    </div>
+    <div class="glass">
+      <h3 style="margin-bottom:12px">Одна проверка продукта</h3>
+      <div class="vs"><div><span class="mut" style="font-size:13px">Исследование сейчас</span><b>~1 неделя</b><span class="mut" style="font-size:13px">300 тыс. – 1,5 млн ₸, интервью или рекрутинговое агентство</span></div><div class="pl"><span class="mut" style="font-size:13px">Product Lab</span><b class="grad">~1 минута</b><span class="mut" style="font-size:13px">5 сегментов + 4 эксперта, любое число итераций</span></div></div>
+      <h3 style="margin:22px 0 10px">Почему это реализуемо в банке</h3>
+      <ul class="q">
+        <li>Данные клиентов не покидают банк: персоны строятся на обезличенных сегментах, модель работает в закрытом контуре.</li>
+        <li>Владельцы — продуктовые команды МСБ, розницы и транзакционного бизнеса. Отчёт прикладывается к материалам продуктового комитета.</li>
+        <li>Прогноз калибруется по факту: продажи, жалобы и вопросы в колл-центр после запуска.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:20px">
+    <div class="glass stage"><div class="when">Сейчас · MVP</div><h3>Работающий прототип</h3><ul><li>3 направления, 15 клиентов-персон, по 4 эксперта на направление</li><li>Разбор условий по любому тексту</li><li>Модель «Что, если?» и готовые материалы</li></ul></div>
+    <div class="glass stage"><div class="when">Пилот · 2–3 месяца</div><h3>Реальные продукты</h3><ul><li>LLM в закрытом контуре банка</li><li>Персоны из обезличенных сегментов CRM</li><li>2–3 запуска в каждом направлении, сравнение прогноза с фактом</li></ul></div>
+    <div class="glass stage"><div class="when">Масштаб</div><h3>Стандарт перед запуском</h3><ul><li>Этап «Проверка в Product Lab» до продуктового комитета</li><li>Библиотека персон по сегментам</li><li>Связка с жалобами и NPS для точности</li></ul></div>
+  </div>
+</section>
+</main>
 <script>
 {
 const $=s=>document.querySelector(s);
 const fmt=n=>Math.round(n).toLocaleString('ru-RU');
-const STEPS=[['upload','Загрузка'],['parse','Разбор'],['agents','Агенты'],['table','Круглый стол'],['report','Отчёт'],['whatif','Что, если?']];
-const C=[
+const pct=v=>(+v).toFixed(1).replace('.',',')+'%';
+const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return n+' '+(a>10&&a<20?f[2]:b===1?f[0]:b>1&&b<5?f[1]:f[2])};
+const STEPS=[['upload','Старт'],['parse','Разбор'],['agents','Агенты'],['table','Круглый стол'],['report','Отчёт'],['whatif','Что, если?'],['effect','Эффект']];
+const IC={doc:'M4 6h16M4 12h10M4 18h7',bar:'M4 20V10M10 20V4M16 20v-7M22 20H2',pen:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
+const D={
+msb:{key:'msb',name:'МСБ',full:'Малый и средний бизнес',icon:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
+ prod:{t:'Тариф «Старт Бизнес»',s:'РКО для ИП и малого бизнеса',file:'Тариф «Старт Бизнес».pdf'},
+ eff:{n:16,l:'тарифы РКО, пакеты, эквайринг'},
+ text:`Тариф «Старт Бизнес» для ИП и малого бизнеса
+
+• Обслуживание счёта: 4 900 ₸ в месяц. Первые 3 месяца — 0 ₸.
+• Открытие счёта: онлайн за 15 минут, без визита в отделение.
+• Переводы ИП и юрлицам в другие банки: 10 бесплатно в месяц*, далее 250 ₸.
+• Переводы физлицам: до 1 000 000 ₸ в месяц без комиссии, далее 1%.
+• Снятие наличных: 0,9%, минимум 500 ₸.
+• Эквайринг: 1,9% от оборота; 1,5% при обороте от 3 000 000 ₸ в месяц.
+• Бизнес-карта: выпуск и обслуживание бесплатно.
+
+* Бесплатные переводы действуют при среднемесячном остатке от 300 000 ₸.
+Банк вправе изменять тарифы в одностороннем порядке с уведомлением клиента за 10 календарных дней.`,
+ C:[
  {id:'a',n:'Айгерим',r:'ИП, салон красоты, Алматы',t:'Главное — цена',col:'#38d6f5',s:38,w:{fee:6,acq:1,bal:3,cash:2,free:2},
   f:'«После трёх бесплатных месяцев 58 800 ₸ в год только за счёт — много для салона».',
   q:['Абонплата меня держит дальше. Пока 4 900 ₸ в месяц — останусь там, где есть.','Уже интереснее, но посчитаю, сколько выйдет с комиссиями.','С такой ценой переведу салон, тем более карта бесплатно.'],
@@ -286,27 +369,13 @@ const C=[
  {id:'s',n:'Сауле',r:'Магазин в райцентре, 52 года',t:'Скептик, наличные',col:'#ffb547',s:31,w:{fee:3,acq:1,bal:4,cash:6,free:1},
   f:'«Снятие наличных 0,9%, минимум 500 ₸. Много мелкого шрифта — не доверяю».',
   q:['Наличные снимать дорого, условий много. Останусь в своём банке.','Лучше, но хочу, чтобы менеджер объяснил всё на казахском.','Если снятие дешёвое и без сносок — попробую.'],
-  a:['Снятие наличных без комиссии до 500 000 ₸ в месяц и понятный договор.','Почему банк может поменять тарифы за 10 дней? Мне придут уведомления?','С банком, где работаю 10 лет: дороже, но всё понятно.']}
-];
-const E=[
- {n:'Аналитик условий',r:'Параметры и скрытые условия',ic:'M4 6h16M4 12h10M4 18h7',f:'Найдено условие по остатку в сноске и годовая стоимость 58 800 ₸.'},
- {n:'Конкурентный аналитик',r:'Сравнение с рынком',ic:'M4 20V10M10 20V4M16 20v-7M22 20H2',f:'На рынке есть пакеты для ИП без абонплаты. Риск — оттоку подвержены ценовые клиенты.'},
- {n:'Редактор понятности',r:'Ясность формулировок',ic:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',f:'4 формулировки требуют объяснения менеджера. Предложены замены.'},
- {n:'Комплаенс-проверка',r:'Прозрачность раскрытия',ic:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',f:'Условие по остатку стоит вынести из сноски в основную таблицу.'}
-];
-const PROD=`Тариф «Старт Бизнес» для ИП и малого бизнеса
-
-• Обслуживание счёта: 4 900 ₸ в месяц. Первые 3 месяца — 0 ₸.
-• Открытие счёта: онлайн за 15 минут, без визита в отделение.
-• Переводы ИП и юрлицам в другие банки: 10 бесплатно в месяц*, далее 250 ₸.
-• Переводы физлицам: до 1 000 000 ₸ в месяц без комиссии, далее 1%.
-• Снятие наличных: 0,9%, минимум 500 ₸.
-• Эквайринг: 1,9% от оборота; 1,5% при обороте от 3 000 000 ₸ в месяц.
-• Бизнес-карта: выпуск и обслуживание бесплатно.
-
-* Бесплатные переводы действуют при среднемесячном остатке от 300 000 ₸.
-Банк вправе изменять тарифы в одностороннем порядке с уведомлением клиента за 10 календарных дней.`;
-const PARAMS=[
+  a:['Снятие наличных без комиссии до 500 000 ₸ в месяц и понятный договор.','Почему банк может поменять тарифы за 10 дней? Мне придут уведомления?','С банком, где работаю 10 лет: дороже, но всё понятно.']}],
+ E:[
+ {n:'Аналитик условий',r:'Параметры и скрытые условия',ic:IC.doc,f:'Найдено условие по остатку в сноске и годовая стоимость 58 800 ₸.'},
+ {n:'Конкурентный аналитик',r:'Сравнение с рынком',ic:IC.bar,f:'На рынке есть пакеты для ИП без абонплаты. Риск — оттоку подвержены ценовые клиенты.'},
+ {n:'Редактор понятности',r:'Ясность формулировок',ic:IC.pen,f:'4 формулировки требуют объяснения менеджера. Предложены замены.'},
+ {n:'Комплаенс-проверка',r:'Прозрачность раскрытия',ic:IC.shield,f:'Условие по остатку стоит вынести из сноски в основную таблицу.'}],
+ PARAMS:[
  ['Обслуживание счёта','4 900 ₸/мес','warn','Первые 3 месяца бесплатно. Годовая стоимость 58 800 ₸ нигде не показана.'],
  ['Открытие счёта','онлайн, 15 мин','ok','Сильное преимущество, стоит вынести в заголовок.'],
  ['Переводы ИП и юрлицам','10 бесплатно, далее 250 ₸','bad','Бесплатность зависит от остатка от 300 000 ₸, условие спрятано в сноске.'],
@@ -314,14 +383,26 @@ const PARAMS=[
  ['Снятие наличных','0,9%, мин. 500 ₸','warn','Для небольших сумм минимум 500 ₸ даёт фактическую ставку выше 0,9%.'],
  ['Эквайринг','1,9% / 1,5% от 3 млн ₸','warn','Порог 3 млн недостижим для большинства микробизнеса.'],
  ['Бизнес-карта','бесплатно','ok','Нравится клиентам, понятно без пояснений.'],
- ['Изменение тарифов','уведомление за 10 дней','bad','Вызывает недоверие. Не указан канал уведомления.']
-];
-const OBJ=[['Бесплатные переводы только при остатке от 300 000 ₸',4,'bad'],['Абонплата 4 900 ₸ после трёх месяцев',3,'bad'],['Эквайринг 1,9% и недостижимый порог 3 млн ₸',2,'warn'],['Изменение тарифов за 10 дней',2,'warn'],['Снятие наличных: минимум 500 ₸',1,'warn']];
-const PLUS=[['Открытие онлайн за 15 минут',4],['Бесплатная бизнес-карта',3],['Три месяца без абонплаты',3],['Переводы физлицам до 1 млн ₸ без комиссии',2]];
-const REW=[['При среднемесячном остатке от 300 000 ₸','Если в среднем за месяц на счёте 300 000 ₸ и больше'],['Изменять тарифы в одностороннем порядке','Если тариф изменится, мы сообщим в приложении и по SMS за 10 дней'],['0,9%, минимум 500 ₸','0,9% от суммы, но не меньше 500 ₸: при снятии 50 000 ₸ комиссия 500 ₸'],['1,5% при обороте от 3 000 000 ₸','Ставка снизится до 1,5%, если оплаты картами за месяц превысят 3 млн ₸']];
-const QUES=['Как считается среднемесячный остаток и что будет, если он упадёт?','Сколько тариф стоит в год со всеми комиссиями?','Входит ли аренда POS-терминала в эквайринг?','Как я узнаю об изменении тарифа?','Можно ли перейти на другой тариф без закрытия счёта?','Есть ли обслуживание на казахском языке?'];
-const RECS=['Убрать условие по остатку или снизить порог до 100 000 ₸ — главный риск, назвали 4 из 5.','Проверить пакет для общепита и торговли: эквайринг 1,5% от оборота 1,5 млн ₸.','Показывать годовую стоимость тарифа рядом с ежемесячной.','Перенести сноску про остаток в основную таблицу условий.','Отдельно протестировать бесплатное обслуживание первые 6 месяцев.'];
-const MAT={faq:`FAQ: тариф «Старт Бизнес»
+ ['Изменение тарифов','уведомление за 10 дней','bad','Вызывает недоверие. Не указан канал уведомления.']],
+ FEED:[
+ ['co','Тестируем тариф «Старт Бизнес». Клиенты, первое впечатление?'],
+ ['a','4 900 ₸ в месяц для меня ощутимо. Три бесплатных месяца приятно, но потом это почти 59 тысяч в год только за счёт.'],
+ [0,'Уточню: 4 900 × 12 = 58 800 ₸ в год, без комиссий за переводы и снятие. В материалах эта сумма не показана.'],
+ ['e','10 бесплатных переводов — только при остатке от 300 000 ₸. В начале месяца у меня меньше, значит, по факту плачу 250 ₸ за каждый.'],
+ [1,'Это главный риск: на рынке есть пакеты для ИП без условий по остатку. Ценовые клиенты будут сравнивать именно эту строку.'],
+ ['d','Эквайринг 1,9% — главная строка расходов кофейни. Порог 3 млн для 1,5% мне недоступен, у меня около 2 млн в месяц.'],
+ ['t','А мне нравится: счёт онлайн за 15 минут, карта бесплатно. Если приложение удобное — я за.'],
+ ['s','Түсініксіз жерлері көп. Что значит «среднемесячный остаток»? И почему банк может поменять тарифы за 10 дней?'],
+ [2,'Согласна: 4 формулировки клиент не поймёт без менеджера. Предложила простые замены, они в отчёте.'],
+ [3,'Условие по остатку напечатано сноской. Рекомендую поднять его в основную таблицу рядом с бесплатными переводами.'],
+ ['co','Итог: тариф привлекателен для онлайн-ИП. Двое клиентов откажутся, ещё двое сомневаются — их держат абонплата, условие по остатку и эквайринг. Предлагаю проверить вариант без условия по остатку.']],
+ head:'Онлайн-ИП тариф понравится, остальных держат абонплата и условие по остатку',
+ OBJ:[['Бесплатные переводы только при остатке от 300 000 ₸',4,'bad'],['Абонплата 4 900 ₸ после трёх месяцев',3,'bad'],['Эквайринг 1,9% и недостижимый порог 3 млн ₸',2,'warn'],['Изменение тарифов за 10 дней',2,'warn'],['Снятие наличных: минимум 500 ₸',1,'warn']],
+ PLUS:[['Открытие онлайн за 15 минут',4],['Бесплатная бизнес-карта',3],['Три месяца без абонплаты',3],['Переводы физлицам до 1 млн ₸ без комиссии',2]],
+ REW:[['При среднемесячном остатке от 300 000 ₸','Если в среднем за месяц на счёте 300 000 ₸ и больше'],['Изменять тарифы в одностороннем порядке','Если тариф изменится, мы сообщим в приложении и по SMS за 10 дней'],['0,9%, минимум 500 ₸','0,9% от суммы, но не меньше 500 ₸: при снятии 50 000 ₸ комиссия 500 ₸'],['1,5% при обороте от 3 000 000 ₸','Ставка снизится до 1,5%, если оплаты картами за месяц превысят 3 млн ₸']],
+ QUES:['Как считается среднемесячный остаток и что будет, если он упадёт?','Сколько тариф стоит в год со всеми комиссиями?','Входит ли аренда POS-терминала в эквайринг?','Как я узнаю об изменении тарифа?','Можно ли перейти на другой тариф без закрытия счёта?','Есть ли обслуживание на казахском языке?'],
+ RECS:['Убрать условие по остатку или снизить порог до 100 000 ₸ — главный риск, назвали 4 из 5.','Проверить пакет для общепита и торговли: эквайринг 1,5% от оборота 1,5 млн ₸.','Показывать годовую стоимость тарифа рядом с ежемесячной.','Перенести сноску про остаток в основную таблицу условий.','Отдельно протестировать бесплатное обслуживание первые 6 месяцев.'],
+ MAT:{faq:`FAQ: тариф «Старт Бизнес»
 
 — Сколько стоит обслуживание?
 4 900 ₸ в месяц, первые 3 месяца бесплатно.
@@ -346,30 +427,240 @@ obj:`Ответы на возражения
 Понимаю. Посмотрим ваши средние остатки: если выходит меньше 300 000 ₸, подберём, во что обойдутся переводы.
 
 «У другого банка эквайринг дешевле»
-Уточните ставку с учётом аренды терминала. У нас терминал и подключение входят в 1,9%.`};
-const SL=[
- {k:'fee',l:'Обслуживание в месяц',min:0,max:9900,st:100,v:4900,u:v=>fmt(v)+' ₸'},
- {k:'acq',l:'Эквайринг',min:1.2,max:2.5,st:.1,v:1.9,u:v=>v.toFixed(1).replace('.',',')+'%'},
- {k:'bal',l:'Остаток для бесплатных переводов',min:0,max:500000,st:50000,v:300000,u:v=>v?'от '+fmt(v)+' ₸':'без условия'},
- {k:'free',l:'Бесплатных переводов в месяц',min:0,max:50,st:5,v:10,u:v=>v+' шт.'},
- {k:'cash',l:'Снятие наличных',min:0,max:1.5,st:.1,v:.9,u:v=>v.toFixed(1).replace('.',',')+'%'}
-];
-const BASE=Object.fromEntries(SL.map(s=>[s.k,s.v]));
-const PRESETS=[['Базовый',{}],['Без условия по остатку',{bal:0}],['Пакет для кофеен',{acq:1.5,fee:3900}],['Эконом',{fee:0,free:5,bal:0}]];
-const av=(p)=>`<div class="av" style="background:${p.col}">${p.n[0]}</div>`;
-const eav=(e)=>`<div class="ic" style="width:40px;height:40px"><svg viewBox="0 0 24 24"><path d="${e.ic}"/></svg></div>`;
+Уточните ставку с учётом аренды терминала. У нас терминал и подключение входят в 1,9%.`},
+ SL:[
+ {k:'fee',l:'Обслуживание в месяц',min:0,max:9900,st:100,v:4900,nm:1000,g:-1,u:v=>fmt(v)+' ₸'},
+ {k:'acq',l:'Эквайринг',min:1.2,max:2.5,st:.1,v:1.9,nm:.1,g:-1,u:pct},
+ {k:'bal',l:'Остаток для бесплатных переводов',min:0,max:500000,st:50000,v:300000,nm:100000,g:-1,u:v=>v?'от '+fmt(v)+' ₸':'без условия'},
+ {k:'free',l:'Бесплатных переводов в месяц',min:0,max:50,st:5,v:10,nm:5,g:1,u:v=>v+' шт.'},
+ {k:'cash',l:'Снятие наличных',min:0,max:1.5,st:.1,v:.9,nm:.1,g:-1,u:pct}],
+ PRESETS:[['Базовый',{}],['Без условия по остатку',{bal:0}],['Пакет для кофеен',{acq:1.5,fee:3900}],['Эконом',{fee:0,free:5,bal:0}]]
+},
+
+ret:{key:'ret',name:'Розница',full:'Розничный бизнес',icon:'M3 6h18v12H3zM3 10h18M7 15h4',
+ prod:{t:'Кредитная карта «Свобода»',s:'Кэшбэк, льготный период, рассрочка',file:'Карта «Свобода» — условия.pptx'},
+ eff:{n:20,l:'карты, депозиты, кредиты, акции'},
+ text:`Кредитная карта «Свобода» с кэшбэком
+
+• Кредитный лимит: до 3 000 000 ₸.
+• Льготный период: до 55 дней*.
+• Ставка вознаграждения: 29,9% годовых, ГЭСВ от 34,5%.
+• Обслуживание: 990 ₸ в месяц, бесплатно при покупках от 100 000 ₸ в месяц.
+• Кэшбэк: 3% в трёх категориях на выбор, 1% на остальные покупки, не более 10 000 ₸ в месяц.
+• Снятие наличных: 4% + 500 ₸.
+• Рассрочка 0-0-12: в 3 000 магазинов-партнёров.
+• Минимальный платёж: 5% от задолженности.
+
+* Льготный период не распространяется на снятие наличных и переводы с карты.`,
+ C:[
+ {id:'ar',n:'Аружан',r:'Маркетолог, 27 лет, Алматы',t:'Охотник за кэшбэком',col:'#38d6f5',s:62,w:{fee:1,cb:6,rate:1,cash:0,grace:2},
+  f:'«3% в категориях — хорошо, но потолок 10 000 ₸ в месяц я выберу за неделю».',
+  q:['Кэшбэк урезан — у других банков условия не хуже. Не вижу смысла переходить.','Неплохо. Если категории можно менять каждый месяц — оформлю.','Вот это кэшбэк! Сделаю картой по умолчанию в телефоне.'],
+  a:['Поднять потолок кэшбэка до 20 000 ₸ и менять категории каждый месяц.','Кэшбэк начисляется сразу или в конце месяца? Сгорает ли он?','С двумя картами, которые у меня уже есть: сравниваю категории в приложениях.']},
+ {id:'nu',n:'Нурлан',r:'Водитель такси, 41 год, Караганда',t:'Нужны наличные',col:'#8b6cff',s:34,w:{fee:2,cb:1,rate:2,cash:7,grace:1},
+  f:'«Снять 50 000 ₸ — это 2 500 ₸ комиссии, и льготный период не действует».',
+  q:['4% за снятие — слишком дорого. Наличные нужны каждый день.','Уже терпимо, но снимать буду только в крайнем случае.','Если снятие почти бесплатное — возьму как запасную карту.'],
+  a:['Снятие наличных без комиссии хотя бы до 100 000 ₸ в месяц.','Что значит «льготный период не распространяется»? Проценты пойдут сразу?','С дебетовой картой — там снимаю бесплатно.']},
+ {id:'gu',n:'Гульнар',r:'Учитель, 56 лет, Павлодар',t:'Боится долгов',col:'#c86bff',s:29,w:{fee:3,cb:0,rate:5,cash:1,grace:2},
+  f:'«Ставка 29,9%, а ГЭСВ ещё больше. Не понимаю, сколько в итоге переплачу».',
+  q:['Слишком много процентов и мелкого шрифта. Кредитку не возьму.','Если менеджер покажет на примере, сколько я переплачу, — подумаю.','С такой ставкой и понятным графиком — можно попробовать на крупную покупку.'],
+  a:['Пример расчёта: взяла 200 000 ₸ — сколько верну, если плачу минимальный платёж.','Чем ставка отличается от ГЭСВ? Почему там две цифры?','Ни с чем, кредитных карт у меня не было. Спрошу у дочери.']},
+ {id:'da',n:'Даурен',r:'IT-специалист, 33 года, Астана',t:'Рассрочка и льготный период',col:'#3ee6a8',s:55,w:{fee:1,cb:2,rate:2,cash:0,grace:5},
+  f:'«55 дней и 0-0-12 у партнёров — удобно для техники. Но надо проверить список магазинов».',
+  q:['Льготный период короче, чем у конкурентов. Останусь со своей картой.','Нормально. Решу, когда увижу список партнёров рассрочки.','Длинный льготный период и рассрочка — забираю, переведу туда все покупки.'],
+  a:['Льготный период 100 дней и рассрочку на маркетплейсах.','Как считаются 55 дней — с даты покупки или с начала отчётного периода?','С картами рассрочки, которые рекламируют в каждом магазине электроники.']},
+ {id:'ma',n:'Мадина',r:'Студентка, 21 год, Алматы',t:'Первая карта',col:'#ffb547',s:44,w:{fee:5,cb:3,rate:2,cash:1,grace:1},
+  f:'«990 ₸ в месяц, если не трачу 100 000 ₸. У меня стипендия меньше».',
+  q:['Платить за карту, которой почти не пользуюсь, — нет.','Если обслуживание бесплатное для студентов — оформлю.','Бесплатно и с кэшбэком на кафе и такси — идеально, расскажу одногруппникам.'],
+  a:['Бесплатное обслуживание без условий и кэшбэк на доставку еды и такси.','Что будет, если я пропущу минимальный платёж?','С бесплатными дебетовыми картами друзей.']}],
+ E:[
+ {n:'Аналитик условий',r:'Параметры и скрытые условия',ic:IC.doc,f:'Льготный период не действует на снятие и переводы — это указано только в сноске.'},
+ {n:'Конкурентный аналитик',r:'Сравнение с рынком',ic:IC.bar,f:'Комиссия за снятие выше рыночной. Кэшбэк конкурентен, но потолок 10 000 ₸ ниже, чем у лидеров.'},
+ {n:'Редактор понятности',r:'Ясность формулировок',ic:IC.pen,f:'4 формулировки требуют пояснения: ГЭСВ, льготный период, минимальный платёж, 0-0-12.'},
+ {n:'Комплаенс и защита потребителей',r:'Раскрытие ставки и рисков',ic:IC.shield,f:'ГЭСВ нужно показывать так же заметно, как ставку. Добавить пример переплаты.'}],
+ PARAMS:[
+ ['Кредитный лимит','до 3 000 000 ₸','ok','Понятно. Стоит пояснить, от чего зависит лимит.'],
+ ['Льготный период','до 55 дней','bad','Не действует на снятие и переводы — условие в сноске. Неясно, с какой даты считается.'],
+ ['Ставка вознаграждения','29,9%, ГЭСВ от 34,5%','warn','Две цифры путают клиента. Нужен пример переплаты в тенге.'],
+ ['Обслуживание','990 ₸/мес','warn','Бесплатно при покупках от 100 000 ₸ — порог высок для студентов и пенсионеров.'],
+ ['Кэшбэк','3% в 3 категориях, 1% на всё','ok','Сильное преимущество. Потолок 10 000 ₸ стоит показать сразу.'],
+ ['Снятие наличных','4% + 500 ₸','bad','Самая дорогая строка: при 50 000 ₸ комиссия 2 500 ₸, проценты начисляются сразу.'],
+ ['Рассрочка 0-0-12','3 000 магазинов-партнёров','ok','Нравится клиентам. Нужна ссылка на список партнёров.'],
+ ['Минимальный платёж','5% от задолженности','warn','Клиент может думать, что этого достаточно, чтобы не платить проценты.']],
+ FEED:[
+ ['co','Тестируем кредитную карту «Свобода». Клиенты, первое впечатление?'],
+ ['ar','Кэшбэк 3% — сильно. Но потолок 10 000 ₸ в месяц я выберу за неделю, дальше карта для меня обычная.'],
+ ['nu','Мне нужны наличные. Снять 50 000 ₸ — это 2 500 ₸ комиссии, да ещё и проценты сразу.'],
+ [0,'Подтверждаю: льготный период не действует на снятие и переводы, и это написано только в сноске.'],
+ ['gu','Ставка 29,9%, а рядом ГЭСВ 34,5%. Какая из них моя? Сколько я переплачу?'],
+ [3,'Это обязательное раскрытие, но подано мелко. Рекомендую пример: 200 000 ₸ на 12 месяцев — переплата в тенге.'],
+ ['da','Рассрочка 0-0-12 и 55 дней — удобно для техники. Покажите список партнёров.'],
+ ['ma','А 990 ₸ в месяц для студентки — много, я не трачу 100 000 ₸.'],
+ [1,'У конкурентов есть карты без платы за обслуживание. Для молодёжи это решающая строка.'],
+ [2,'Предложила простые замены для ГЭСВ, льготного периода и минимального платежа — они в отчёте.'],
+ ['co','Итог: карту оценят активные покупатели. Трое клиентов откажутся из-за комиссии за наличные, непонятной переплаты и платного обслуживания. Предлагаю проверить «Молодёжный» пакет и снижение комиссии за снятие.']],
+ head:'Карту оценят активные покупатели, а наличные и непонятная переплата отпугнут троих',
+ OBJ:[['Снятие наличных 4% + 500 ₸ без льготного периода',3,'bad'],['Непонятно, сколько переплачу: ставка и ГЭСВ',3,'bad'],['Обслуживание 990 ₸ при покупках до 100 000 ₸',2,'warn'],['Потолок кэшбэка 10 000 ₸',1,'warn'],['Льготный период короче, чем у конкурентов',1,'warn']],
+ PLUS:[['Кэшбэк 3% в категориях на выбор',3],['Рассрочка 0-0-12 у партнёров',3],['Льготный период 55 дней',2],['Лимит до 3 млн ₸',2]],
+ REW:[['ГЭСВ от 34,5%','Полная стоимость кредита с учётом всех платежей — от 34,5% в год'],['Льготный период не распространяется на снятие наличных','Если снимаете наличные или переводите с карты, проценты начисляются с первого дня'],['Минимальный платёж 5% от задолженности','Минимальный платёж — 5% от долга. Чтобы не платить проценты, погасите весь долг до конца льготного периода'],['Рассрочка 0-0-12','Покупку у партнёров можно разделить на 12 равных платежей без переплаты']],
+ QUES:['Сколько я переплачу, если буду вносить только минимальный платёж?','С какой даты считается льготный период?','Сгорает ли кэшбэк и когда он приходит?','Где список магазинов с рассрочкой?','Можно ли снять наличные без комиссии?','Как часто можно менять категории кэшбэка?'],
+ RECS:['Снизить комиссию за снятие до 2% или дать 50 000 ₸ в месяц без комиссии — назвали 3 из 5.','Рядом со ставкой показывать пример переплаты в тенге.','Протестировать «Молодёжный» пакет: обслуживание 0 ₸, кэшбэк на доставку и такси.','Перенести условие о льготном периоде из сноски в основную таблицу.','Поднять потолок кэшбэка до 15 000 ₸ и проверить реакцию активных покупателей.'],
+ MAT:{faq:`FAQ: кредитная карта «Свобода»
+
+— Сколько стоит обслуживание?
+990 ₸ в месяц. Бесплатно, если за месяц покупок по карте на 100 000 ₸ и больше.
+
+— Как работает льготный период?
+До 55 дней без процентов на покупки, если погасить весь долг до конца периода. На снятие наличных и переводы не действует.
+
+— Чем ставка отличается от ГЭСВ?
+Ставка — 29,9% годовых на сумму долга. ГЭСВ от 34,5% — полная стоимость кредита с учётом всех платежей.
+
+— Сколько стоит снятие наличных?
+4% от суммы + 500 ₸. Проценты на эту сумму начисляются с первого дня.
+
+— Как начисляется кэшбэк?
+3% в трёх выбранных категориях, 1% на остальное, не более 10 000 ₸ в месяц.`,
+obj:`Ответы на возражения
+
+«Снимать наличные дорого»
+Карта создана для покупок: на них действуют льготный период и кэшбэк. Для наличных удобнее дебетовая карта — откроем её бесплатно.
+
+«Непонятно, сколько я переплачу»
+Давайте посчитаем на вашей сумме: если гасить долг в льготный период, переплата 0 ₸. Покажу, что будет при минимальном платеже.
+
+«Не хочу платить за обслуживание»
+При покупках от 100 000 ₸ в месяц обслуживание бесплатное. Посмотрим ваши обычные траты.`},
+ SL:[
+ {k:'fee',l:'Обслуживание в месяц',min:0,max:1990,st:10,v:990,nm:200,g:-1,u:v=>fmt(v)+' ₸'},
+ {k:'cb',l:'Кэшбэк в категориях',min:1,max:5,st:.5,v:3,nm:.5,g:1,u:pct},
+ {k:'rate',l:'Ставка вознаграждения',min:19.9,max:39.9,st:1,v:29.9,nm:2,g:-1,u:pct},
+ {k:'cash',l:'Комиссия за снятие наличных',min:0,max:5,st:.5,v:4,nm:.5,g:-1,u:pct},
+ {k:'grace',l:'Льготный период',min:30,max:120,st:5,v:55,nm:10,g:1,u:v=>v+' дн.'}],
+ PRESETS:[['Базовый',{}],['Молодёжный',{fee:0,cb:3.5}],['Наличные дешевле',{cash:2}],['Длинный льготный',{grace:100,fee:1490}]]
+},
+
+trn:{key:'trn',name:'Транзакции',full:'Транзакционный бизнес',icon:'M4 8h13l-3-3M20 16H7l3 3',
+ prod:{t:'Переводы «Мост»',s:'По номеру телефона и за рубеж',file:'Условия переводов «Мост».docx'},
+ eff:{n:12,l:'переводы, платежи, QR, лимиты'},
+ text:`Переводы «Мост»: по номеру телефона и за рубеж
+
+• Переводы по номеру телефона в другие банки РК: до 300 000 ₸ в месяц без комиссии, далее 0,95%.
+• Международные переводы на карту (Узбекистан, Кыргызстан, Турция, Грузия): 1,5%, минимум 300 ₸.
+• Курс конвертации: курс банка на момент перевода*.
+• Срок зачисления: до 1 минуты, в отдельных случаях до 3 рабочих дней.
+• Лимит: до 5 000 000 ₸ в месяц.
+• Переводы по SWIFT: 0,3%, минимум 5 000 ₸, максимум 50 000 ₸.
+• Регулярные переводы по расписанию: бесплатно.
+• Отмена перевода: невозможна после отправки.
+
+* Курс банка может отличаться от биржевого. Разница не входит в комиссию.`,
+ C:[
+ {id:'zh',n:'Жасур',r:'Строитель, 29 лет, Алматы',t:'Отправляет семье в Ташкент',col:'#38d6f5',s:40,w:{fee:6,fx:5,min:2,lim:0},
+  f:'«Отправляю 150 000 ₸ каждый месяц. 1,5% плюс курс — не знаю, сколько дойдёт до мамы».',
+  q:['Через приложение для переводов выходит дешевле. Останусь там.','Если курс покажут заранее — попробую пару раз.','Дёшево и курс виден сразу — буду отправлять только так.'],
+  a:['Заранее показать, сколько сумов получит мама, и комиссию до 1%.','Что значит «курс банка на момент перевода»? Он меняется, пока я отправляю?','С сервисами денежных переводов и с переводами через другой банк.']},
+ {id:'al',n:'Алия',r:'Бухгалтер, 45 лет, Шымкент',t:'Сын учится в Стамбуле',col:'#8b6cff',s:46,w:{fee:4,fx:4,min:1,lim:0},
+  f:'«Главное — чтобы дошло быстро. "До 3 рабочих дней" — а если сыну срочно?»',
+  q:['Слишком много неизвестного: курс, сроки. Буду отправлять как раньше.','Хорошо, но хочу видеть статус перевода, как у посылки.','Понятная цена и курс — переведу все платежи сыну сюда.'],
+  a:['Статус перевода в приложении и гарантию зачисления за минуту.','В каких случаях перевод идёт 3 дня? Как я об этом узнаю?','С переводом через другой банк, где уже есть шаблон.']},
+ {id:'arm',n:'Арман',r:'IT-фрилансер, 34 года, Алматы',t:'Платит подрядчикам за рубежом',col:'#c86bff',s:50,w:{fee:1,fx:6,min:0,lim:1},
+  f:'«SWIFT по 0,3% — нормально. Но наценку к курсу я всё равно посчитаю сам».',
+  q:['Скрытая наценка на курсе съедает выгоду от низкой комиссии.','Терпимо. Решу по тому, насколько курс близок к биржевому.','Прозрачный курс — переведу сюда все платежи подрядчикам.'],
+  a:['Показывать наценку к биржевому курсу в процентах до отправки.','Можно ли зафиксировать курс на время оформления?','С тремя банками и одним финтех-сервисом, курс сравниваю в таблице.']},
+ {id:'sa',n:'Сабина',r:'SMM-специалист, 24 года, Астана',t:'Переводы друзьям каждый день',col:'#3ee6a8',s:64,w:{fee:0,fx:0,min:1,lim:6},
+  f:'«Переводы по номеру бесплатно до 300 000 ₸ — мне хватает. Приложение быстрое».',
+  q:['Лимит маловат: делю счета с друзьями и быстро упираюсь.','Нормально, лимита хватает почти всегда.','Высокий лимит без комиссии — вообще не думаю о переводах.'],
+  a:['Лимит без комиссии 1 млн ₸ и разделение счёта между друзьями.','Видно ли в приложении, сколько бесплатного лимита осталось?','С приложениями, где переводы по номеру вообще бесплатные.']},
+ {id:'ba',n:'Бакыт',r:'Пенсионер, 61 год, Талдыкорган',t:'Помогает родным в Бишкеке',col:'#ffb547',s:33,w:{fee:3,fx:2,min:5,lim:0},
+  f:'«Отправляю по 10–20 тысяч. Минимум 300 ₸ и неясный курс — боюсь ошибиться».',
+  q:['Для маленьких сумм дорого и страшно ошибиться. Пойду в отделение.','Если внучка покажет в приложении — попробую.','Дёшево для маленьких сумм и с проверкой получателя — буду пользоваться.'],
+  a:['Минимальную комиссию 100 ₸ и проверку имени получателя перед отправкой.','А если я ошибусь в номере? Деньги вернут?','С переводом через отделение: дольше, но мне всё объясняют.']}],
+ E:[
+ {n:'Аналитик условий',r:'Параметры и скрытые условия',ic:IC.doc,f:'Наценка к курсу не раскрыта и стоит в сноске. Минимум 300 ₸ удваивает ставку на малых суммах.'},
+ {n:'Конкурентный аналитик',r:'Сравнение с рынком',ic:IC.bar,f:'По оценке, наценка около 2% к биржевому курсу. У сервисов переводов итоговая стоимость ниже.'},
+ {n:'Редактор понятности',r:'Ясность формулировок',ic:IC.pen,f:'4 формулировки требуют пояснения: курс банка, «в отдельных случаях», отмена перевода, минимум.'},
+ {n:'Комплаенс и финмониторинг',r:'Раскрытие стоимости и сроков',ic:IC.shield,f:'Срок до 3 дней связан с проверками — так и написать. Полную стоимость показывать до подтверждения.'}],
+ PARAMS:[
+ ['Переводы по номеру в другие банки','300 000 ₸/мес бесплатно, далее 0,95%','ok','Понятно. Остаток бесплатного лимита стоит показывать в приложении.'],
+ ['Международные на карту','1,5%, мин. 300 ₸','warn','На малых суммах минимум 300 ₸ даёт ставку выше 1,5%: при 10 000 ₸ это 3%.'],
+ ['Курс конвертации','курс банка','bad','Наценка к курсу не раскрыта и спрятана в сноске. Клиент не видит полную стоимость.'],
+ ['Срок зачисления','до 1 минуты','warn','«В отдельных случаях до 3 дней» тревожит: неясно, в каких.'],
+ ['Лимит','до 5 млн ₸/мес','ok','Достаточно для большинства клиентов.'],
+ ['SWIFT','0,3%, мин. 5 000 ₸','ok','Конкурентно для крупных сумм.'],
+ ['Регулярные переводы','бесплатно','ok','Сильная функция, о ней мало кто знает — вынести в заголовок.'],
+ ['Отмена перевода','невозможна','bad','Пугает при ошибке в номере. Нужен экран проверки получателя.']],
+ FEED:[
+ ['co','Тестируем переводы «Мост». Клиенты, первое впечатление?'],
+ ['sa','По номеру бесплатно до 300 000 ₸ — мне хватает. Быстро и удобно.'],
+ ['zh','А я отправляю маме в Ташкент. 1,5% я вижу, а какой будет курс — нет. Сколько дойдёт?'],
+ [0,'Курс банка может отличаться от биржевого, и это только в сноске. Клиент не видит полную стоимость перевода.'],
+ [1,'По оценке, наценка около 2%. Вместе с комиссией выходит 3,5% — дороже сервисов переводов.'],
+ ['al','Сыну в Стамбул нужно быстро. «В отдельных случаях до 3 дней» — а в каких?'],
+ [3,'Это дополнительные проверки по требованиям финмониторинга. Так и стоит написать, а статус перевода показывать в приложении.'],
+ ['ba','Я отправляю по 10–20 тысяч. 300 ₸ минимум — это много. И если ошибусь в номере, отменить нельзя?'],
+ [2,'Предлагаю экран проверки получателя и простые формулировки — они в отчёте.'],
+ ['arm','Для SWIFT 0,3% — хорошо. Но курс я всё равно проверю сам.'],
+ ['co','Итог: переводы по номеру — сильная сторона. Международные переводы теряют двоих клиентов из пяти из-за скрытой наценки, минимальной комиссии и сроков. Предлагаю проверить прозрачный курс и комиссию 1%.']],
+ head:'Переводы по номеру нравятся, а международные теряют клиентов из-за скрытого курса',
+ OBJ:[['Курс не виден до отправки, наценка скрыта',4,'bad'],['Нельзя отменить перевод при ошибке',2,'bad'],['Минимум 300 ₸ на маленьких суммах',2,'warn'],['«В отдельных случаях до 3 рабочих дней»',2,'warn'],['Лимит бесплатных переводов по номеру',1,'warn']],
+ PLUS:[['Переводы по номеру без комиссии',4],['Зачисление за минуту',3],['Бесплатные регулярные переводы',2],['SWIFT 0,3% для крупных сумм',1]],
+ REW:[['Курс банка на момент перевода','Курс фиксируем при оформлении и показываем до отправки вместе с суммой к получению'],['В отдельных случаях до 3 рабочих дней','Обычно за минуту. Если нужна дополнительная проверка — до 3 дней, статус виден в приложении'],['Отмена перевода невозможна после отправки','Перед отправкой покажем имя получателя: проверьте, что всё верно'],['1,5%, минимум 300 ₸','1,5% от суммы, но не меньше 300 ₸: при переводе 10 000 ₸ комиссия 300 ₸']],
+ QUES:['Сколько получит родственник в своей валюте?','Почему курс отличается от того, что в новостях?','В каких случаях перевод идёт до 3 дней?','Что делать, если ошибся в номере?','Сколько бесплатного лимита осталось в этом месяце?','Можно ли настроить перевод маме каждый месяц?'],
+ RECS:['Показывать сумму к получению и курс до подтверждения — назвали 4 из 5.','Протестировать комиссию 1% и минимум 100 ₸ для переводов в СНГ.','Добавить экран проверки имени получателя перед отправкой.','Показывать статус международного перевода по шагам.','Продвигать бесплатные регулярные переводы — их почти никто не заметил.'],
+ MAT:{faq:`FAQ: переводы «Мост»
+
+— Сколько стоят переводы по номеру телефона?
+До 300 000 ₸ в месяц в другие банки РК без комиссии, далее 0,95%.
+
+— Сколько стоит перевод за рубеж на карту?
+1,5% от суммы, но не меньше 300 ₸. Курс банка и сумму к получению показываем перед отправкой.
+
+— Как быстро дойдут деньги?
+Обычно за минуту. Если нужна дополнительная проверка — до 3 рабочих дней, статус видно в приложении.
+
+— Можно ли отменить перевод?
+Нет, поэтому перед отправкой мы показываем имя получателя.
+
+— Можно ли настроить регулярный перевод?
+Да, бесплатно: выберите получателя, сумму и дату.`,
+obj:`Ответы на возражения
+
+«В другом сервисе дешевле»
+Сравним итоговую сумму: покажу, сколько получит ваш родственник у нас с учётом курса и комиссии.
+
+«А если деньги задержатся?»
+Обычно перевод доходит за минуту. Если банк проверяет перевод, статус видно в приложении, деньги не теряются.
+
+«Боюсь ошибиться в номере»
+Перед отправкой видно имя получателя. Если имя не совпадает — не отправляйте.`},
+ SL:[
+ {k:'fee',l:'Комиссия за международный перевод',min:0,max:3,st:.1,v:1.5,nm:.2,g:-1,u:pct},
+ {k:'fx',l:'Наценка к биржевому курсу',min:0,max:3,st:.1,v:2,nm:.3,g:-1,u:pct},
+ {k:'min',l:'Минимальная комиссия',min:0,max:1000,st:50,v:300,nm:100,g:-1,u:v=>fmt(v)+' ₸'},
+ {k:'lim',l:'Бесплатно по номеру в месяц',min:0,max:1000000,st:50000,v:300000,nm:100000,g:1,u:v=>fmt(v)+' ₸'}],
+ PRESETS:[['Базовый',{}],['Прозрачный курс',{fx:.8}],['СНГ-пакет',{fee:1,min:100}],['Для активных',{lim:1000000}]]
+}};
+const ORDER=['msb','ret','trn'];
+let d=D.msb;
+const by=id=>d.C.find(p=>p.id===id);
+const av=p=>`<div class="av" style="background:${p.col}">${p.n[0]}</div>`;
+const eav=e=>`<div class="ic" style="width:40px;height:40px"><svg viewBox="0 0 24 24"><path d="${e.ic}"/></svg></div>`;
+const bucket=s=>s<45?0:s<65?1:2;
 
 /* nav and routing */
 const nav=$('#nav');
 nav.innerHTML=STEPS.map(([id,t],i)=>`<a href="#${id}" data-id="${id}"><b>${i+1}</b>${t}</a>`).join('');
-let ran=false,fed=false;
+let ran=false,fed=false,curSec='upload';
 function go(id){
   if(!STEPS.some(s=>s[0]===id))id='upload';
+  curSec=id;
   const idx=STEPS.findIndex(s=>s[0]===id);
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
   nav.querySelectorAll('a').forEach((a,i)=>{a.toggleAttribute('aria-current',i===idx);a.classList.toggle('done',i<idx)});
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  window.scrollTo(0,0);
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+  try{window.scrollTo(0,0)}catch(e){}
+  if(id==='parse')renderParse();
   if(id==='agents'){requestAnimationFrame(drawLines);if(!ran)run()}
   if(id==='table'&&!fed)feed();
 }
@@ -377,98 +668,118 @@ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.pr
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
-/* upload */
-const drop=$('#drop');
-drop.addEventListener('click',()=>$('#file').click());
-drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
-drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
-drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)load(f.name,f.size)});
-$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)load(f.name,f.size)});
-$('#sample').addEventListener('click',e=>{e.stopPropagation();load('Тариф Старт Бизнес.pdf',0)});
-const RSTEPS=['Читаю документ','Извлекаю текст и таблицы','Нахожу тарифы, сноски и условия','Готово: 8 параметров, 2 сноски'];
-function load(name,size){
-  $('#fname').textContent=name;$('#fsub').textContent=size?Math.max(1,Math.round(size/1024))+' КБ · распознаю…':'пример · распознаю…';
-  $('#launch').disabled=true;$('#prod').hidden=true;$('#empty').hidden=false;$('#empty').firstElementChild.textContent='Распознаю документ…';
-  const rc=$('#recog');rc.hidden=false;rc.innerHTML=RSTEPS.map(t=>`<div>${t}</div>`).join('');
-  const it=[...rc.children],k=reduce?0:1;
-  it.forEach((d,i)=>{setTimeout(()=>{it.forEach((x,j)=>x.className=j<i?'ok':j===i?'run':'')},i*750*k)});
-  setTimeout(()=>{it.forEach(x=>x.className='ok');$('#empty').hidden=true;const ta=$('#prod');ta.hidden=false;ta.value='';
-    $('#fsub').textContent='распознано · нажмите, чтобы выбрать другой файл';
-    let n=0;const step=()=>{n=Math.min(PROD.length,n+(reduce?PROD.length:18));ta.value=PROD.slice(0,n);ta.scrollTop=ta.scrollHeight;if(n<PROD.length)requestAnimationFrame(step);else{ta.scrollTop=0;$('#launch').disabled=false}};step()},RSTEPS.length*750*k);
+/* direction switch */
+$('#dsw').innerHTML=ORDER.map(k=>`<button data-dir="${k}" aria-pressed="false">${D[k].name}</button>`).join('');
+$('#dirs').innerHTML=ORDER.map(k=>`<button class="dcard" data-dir="${k}" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24"><path d="${D[k].icon}"/></svg></div><div><b>${D[k].full}</b><small>${D[k].prod.t} · ${D[k].prod.s}</small></div></button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b&&b.dataset.dir!==d.key)setDir(b.dataset.dir)});
+function setDir(k){
+  d=D[k];
+  document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===k));
+  timers.forEach(clearTimeout);timers=[];feedT.forEach(clearTimeout);feedT=[];
+  ran=false;fed=false;
+  $('#fname').textContent=d.prod.file;$('#prod').value=d.text;
+  $('#listC').innerHTML=d.C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b><small>${p.r} · ${p.t}</small></div></div>`).join('');
+  $('#listE').innerHTML=d.E.map(e=>`<div class="ag">${eav(e)}<div><b>${e.n}</b><small>${e.r}</small></div></div>`).join('');
+  $('#pcT').textContent=d.prod.t;$('#pcS').textContent=d.prod.s;
+  $('#colC').innerHTML=d.C.map(p=>cardHTML('c-'+p.id,p.n,p.t,p.f,av(p))).join('');
+  $('#colE').innerHTML=d.E.map((e,i)=>cardHTML('e-'+i,e.n,e.r,e.f,eav(e))).join('');
+  agentIds=[...d.C.map(p=>'c-'+p.id),...d.E.map((e,i)=>'e-'+i)];
+  $('#coordSt').textContent='ожидает';$('#coordBar').style.transition='none';$('#coordBar').style.width='0';
+  $('#feed').innerHTML='';cur=null;
+  $('#pick').innerHTML=d.C.map(p=>`<button class="chip" aria-pressed="false" data-p="${p.id}">${p.n}</button>`).join('');
+  $('#qs').innerHTML='';$('#ans').innerHTML='<span class="mut">Выберите клиента и вопрос.</span>';
+  renderReport();initWI();renderParse();
+  if(curSec==='agents'){run();requestAnimationFrame(drawLines)}
+  if(curSec==='table')feed();
 }
-$('#listC').innerHTML=C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b><small>${p.r} · ${p.t}</small></div></div>`).join('');
-$('#listE').innerHTML=E.map(e=>`<div class="ag">${eav(e)}<div><b>${e.n}</b><small>${e.r}</small></div></div>`).join('');
 
-/* parse */
+/* upload */
+$('#drop').addEventListener('click',()=>$('#file').click());
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('#fname').textContent=f.name;
+  if(/\.txt$/i.test(f.name)){const r=new FileReader();r.onload=()=>{$('#prod').value=r.result};r.readAsText(f)}});
+
+/* parse: curated rows for the demo text, rule-based analyst for any other text */
 const LBL={ok:'Понятно',warn:'Внимание',bad:'Риск'};
-$('#params').innerHTML=PARAMS.map(r=>`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td><span class="pill p-${r[2]}">${LBL[r[2]]}</span></td><td>${r[3]}</td></tr>`).join('');
+const short=v=>{v=v.replace(/\.$/,'').trim();return v.length>70?v.slice(0,68)+'…':v};
+function judge(v){
+  if(/\*/.test(v))return['bad','Часть условия вынесена в сноску — клиент её не заметит.'];
+  if(/одностор/i.test(v))return['bad','Вызывает недоверие. Укажите, как клиент узнает об изменениях.'];
+  if(/невозможн|не распростран|не действ|не возвращ/i.test(v))return['bad','Ограничение без объяснения. Нужен пример или альтернатива.'];
+  if(/миним|мин\./i.test(v))return['warn','Минимальная комиссия на малых суммах делает фактическую ставку выше заявленной.'];
+  if(/в отдельных случаях|может|вправе/i.test(v))return['warn','Размытая формулировка: непонятно, когда это касается клиента.'];
+  if(/далее|после|при |не более|не менее/i.test(v))return['warn','Выгода зависит от условия. Покажите пример расчёта.'];
+  return['ok','Формулировка понятна.'];
+}
+function parseText(t){
+  const lines=t.split('\n').map(s=>s.trim()).filter(Boolean);const rows=[];
+  lines.forEach((l,i)=>{
+    if(i===0&&!/^[•\-–*]/.test(l))return;
+    if(/^\*/.test(l)){rows.push(['Условие в сноске',short(l.replace(/^\*+\s*/,'')),'bad','Важное условие напечатано мелким шрифтом. Перенести в основную таблицу.']);return}
+    const b=l.replace(/^[•\-–]\s*/,'');const k=b.indexOf(':');const has=k>0&&k<70;
+    rows.push([has?b.slice(0,k):'Прочие условия',short(has?b.slice(k+1):b),...judge(b)]);
+  });
+  return rows;
+}
+function renderParse(){
+  const txt=$('#prod').value.trim();const own=txt!==d.text.trim();
+  const rows=own?parseText(txt):d.PARAMS;
+  const bad=rows.filter(r=>r[2]==='bad').length,warn=rows.filter(r=>r[2]==='warn').length;
+  $('#parseH').textContent=rows.length?`Аналитик условий нашёл ${pl(rows.length,['параметр','параметра','параметров'])}: ${pl(bad,['риск','риска','рисков'])} и ${pl(warn,['зона','зоны','зон'])} внимания`:'Не нашли условий в тексте';
+  $('#parseP').innerHTML=(own?'<span class="tag" style="margin:0 8px 0 0">Разобрано по вашему тексту</span>':'')+(rows.length?'Все условия собраны в одну таблицу. Отмечено, что клиент может не заметить или понять неправильно.':'Вставьте условия списком: «Параметр: значение», по одному в строке.');
+  $('#params').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="v">${esc(r[1])}</td><td><span class="pill p-${r[2]}">${LBL[r[2]]}</span></td><td>${r[3]}</td></tr>`).join('');
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* agents */
 const cardHTML=(id,head,sub,find,avh)=>`<div class="card" id="${id}"><div class="top">${avh}<div><b>${head}</b><small>${sub}</small></div><span class="st">в очереди</span></div><div class="prog"><i></i></div><div class="find">${find}</div></div>`;
-$('#colC').innerHTML=C.map(p=>cardHTML('c-'+p.id,p.n,p.t,p.f,av(p))).join('');
-$('#colE').innerHTML=E.map((e,i)=>cardHTML('e-'+i,e.n,e.r,e.f,eav(e))).join('');
-const agentIds=[...C.map(p=>'c-'+p.id),...E.map((e,i)=>'e-'+i)];
+let agentIds=[];
 function drawLines(){
   const g=$('#graph'),s=$('#lines');if(!g.offsetWidth||getComputedStyle(s).display==='none')return;
   const gr=g.getBoundingClientRect(),cr=$('#coord').getBoundingClientRect(),pr=$('#prodCard').getBoundingClientRect();
   const P=(id,side)=>{const r=document.getElementById(id).getBoundingClientRect();return side==='r'?[r.right-gr.left,r.top+r.height/2-gr.top]:[r.left-gr.left,r.top+r.height/2-gr.top]};
   const cy=cr.top+cr.height/2-gr.top;
   let h=`<path class="ln ok" d="M${pr.left+pr.width/2-gr.left} ${pr.bottom-gr.top} V${cr.top-gr.top}"/>`;
-  agentIds.forEach(id=>{const left=id[0]==='c';const [x,y]=P(id,left?'r':'l');const x0=left?cr.left-gr.left:cr.right-gr.left;const mx=(x+x0)/2;
-    const el=document.getElementById(id);const cls=el.classList.contains('run')?'on':el.classList.contains('done')?'ok':'';
-    h+=`<path class="ln ${cls}" data-for="${id}" d="M${x0} ${cy} C${mx} ${cy} ${mx} ${y} ${x} ${y}"/>`});
+  agentIds.forEach(id=>{const el=document.getElementById(id);if(!el)return;const left=id[0]==='c';const [x,y]=P(id,left?'r':'l');const x0=left?cr.left-gr.left:cr.right-gr.left;const mx=(x+x0)/2;
+    const cls=el.classList.contains('run')?'on':el.classList.contains('done')?'ok':'';
+    h+=`<path class="ln ${cls}" d="M${x0} ${cy} C${mx} ${cy} ${mx} ${y} ${x} ${y}"/>`});
   s.innerHTML=h;
 }
-const roG=new ResizeObserver(drawLines);roG.observe($('#graph'));
+if(window.ResizeObserver){let raf=0;new ResizeObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(drawLines)}).observe($('#graph'))}else addEventListener('resize',drawLines);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let timers=[];
-function setSt(id,st,txt,dur){const el=document.getElementById(id);el.classList.remove('run','done');if(st)el.classList.add(st);el.querySelector('.st').textContent=txt;const bar=el.querySelector('.prog i');bar.style.transitionDuration=(dur||0)+'ms';bar.style.width=st==='run'?'100%':st==='done'?'100%':'0';drawLines()}
+function setSt(id,st,txt,dur){const el=document.getElementById(id);if(!el)return;el.classList.remove('run','done');if(st)el.classList.add(st);el.querySelector('.st').textContent=txt;const bar=el.querySelector('.prog i');bar.style.transitionDuration=(dur||0)+'ms';bar.style.width=st?'100%':'0';drawLines()}
 function run(){
   ran=true;timers.forEach(clearTimeout);timers=[];
   agentIds.forEach(id=>setSt(id,'','в очереди'));
   $('#coordSt').textContent='раздаёт задачи';$('#coordBar').style.transition='none';$('#coordBar').style.width='0';
   $('#agStatus').textContent='Координатор раздаёт задачи…';
-  const k=reduce?0:1;let doneN=0;
+  const k=reduce?0:1,N=agentIds.length;let doneN=0;
   agentIds.forEach((id,i)=>{const start=(300+i*380)*k,dur=(1600+(i*530)%1300)*k;
-    timers.push(setTimeout(()=>{setSt(id,'run','анализирует',dur);$('#agStatus').textContent='Работают агенты: '+document.querySelectorAll('.card.run').length+' из 9'},start));
-    timers.push(setTimeout(()=>{setSt(id,'done','готово');doneN++;$('#agStatus').textContent='Готово '+doneN+' из 9';
-      if(doneN===agentIds.length){$('#coordSt').textContent='сводит выводы';$('#coordBar').style.transition='width '+(1200*k)+'ms linear';$('#coordBar').style.width='100%';
-        timers.push(setTimeout(()=>{$('#coordSt').textContent='отчёт готов';$('#agStatus').textContent='Все 9 агентов закончили. 5 возражений, 6 вопросов, 4 непонятные формулировки.'},1200*k))}},start+dur));
+    timers.push(setTimeout(()=>{setSt(id,'run','анализирует',dur);$('#agStatus').textContent='Работают агенты: '+document.querySelectorAll('.card.run').length+' из '+N},start));
+    timers.push(setTimeout(()=>{setSt(id,'done','готово');doneN++;$('#agStatus').textContent='Готово '+doneN+' из '+N;
+      if(doneN===N){$('#coordSt').textContent='сводит выводы';$('#coordBar').style.transition='width '+(1200*k)+'ms linear';$('#coordBar').style.width='100%';
+        timers.push(setTimeout(()=>{$('#coordSt').textContent='отчёт готов';$('#agStatus').textContent=`Все ${N} агентов закончили: ${pl(d.OBJ.length,['возражение','возражения','возражений'])}, ${pl(d.QUES.length,['вопрос','вопроса','вопросов'])}, ${pl(d.REW.length,['непонятная формулировка','непонятные формулировки','непонятных формулировок'])}.`},1200*k))}},start+dur));
   });
 }
 $('#rerun').addEventListener('click',run);
 
 /* round table */
-const by=id=>C.find(p=>p.id===id);
-const FEED=[
- ['co','Тестируем тариф «Старт Бизнес». Клиенты, первое впечатление?'],
- ['a','4 900 ₸ в месяц для меня ощутимо. Три бесплатных месяца приятно, но потом это почти 59 тысяч в год только за счёт.'],
- [0,'Уточню: 4 900 × 12 = 58 800 ₸ в год, без комиссий за переводы и снятие. В материалах эта сумма не показана.'],
- ['e','10 бесплатных переводов — только при остатке от 300 000 ₸. В начале месяца у меня меньше, значит, по факту плачу 250 ₸ за каждый.'],
- [1,'Это главный риск: на рынке есть пакеты для ИП без условий по остатку. Ценовые клиенты будут сравнивать именно эту строку.'],
- ['d','Эквайринг 1,9% — главная строка расходов кофейни. Порог 3 млн для 1,5% мне недоступен, у меня около 2 млн в месяц.'],
- ['t','А мне нравится: счёт онлайн за 15 минут, карта бесплатно. Если приложение удобное — я за.'],
- ['s','Түсініксіз жерлері көп. Что значит «среднемесячный остаток»? И почему банк может поменять тарифы за 10 дней?'],
- [2,'Согласна: 4 формулировки клиент не поймёт без менеджера. Предложила простые замены, они в отчёте.'],
- [3,'Условие по остатку напечатано сноской. Рекомендую поднять его в основную таблицу рядом с бесплатными переводами.'],
- ['co','Итог: тариф привлекателен для онлайн-ИП, но абонплата и условие по остатку отталкивают 3 из 5 клиентов. Предлагаю проверить вариант без условия по остатку.']
-];
+let feedT=[];
 function msgHTML(m){
   if(m[0]==='co')return `<div class="msg co"><div class="av" style="background:linear-gradient(135deg,var(--cy),var(--vi))">К</div><div class="bub"><div class="who">Координатор</div>${m[1]}</div></div>`;
-  if(typeof m[0]==='number'){const e=E[m[0]];return `<div class="msg ex">${eav(e)}<div class="bub"><div class="who">${e.n}</div>${m[1]}</div></div>`}
+  if(typeof m[0]==='number'){const e=d.E[m[0]];return `<div class="msg ex">${eav(e)}<div class="bub"><div class="who">${e.n}</div>${m[1]}</div></div>`}
   const p=by(m[0]);return `<div class="msg">${av(p)}<div class="bub"><div class="who">${p.n} · ${p.r}</div>${m[1]}</div></div>`;
 }
 function feed(){
-  fed=true;const f=$('#feed');f.innerHTML='';
-  if(reduce){f.innerHTML=FEED.map(msgHTML).join('');return}
+  fed=true;feedT.forEach(clearTimeout);feedT=[];const f=$('#feed');f.innerHTML='';const F=d.FEED;
+  if(reduce){f.innerHTML=F.map(msgHTML).join('');return}
   let i=0;const typ=document.createElement('div');typ.className='typing';
-  const next=()=>{if(i>=FEED.length){typ.remove();return}typ.textContent='печатает…';f.appendChild(typ);
-    setTimeout(()=>{typ.remove();f.insertAdjacentHTML('beforeend',msgHTML(FEED[i++]));f.scrollTop=f.scrollHeight;setTimeout(next,350)},700)};
+  const next=()=>{if(i>=F.length){typ.remove();return}typ.textContent='печатает…';f.appendChild(typ);
+    feedT.push(setTimeout(()=>{typ.remove();f.insertAdjacentHTML('beforeend',msgHTML(F[i++]));f.scrollTop=f.scrollHeight;feedT.push(setTimeout(next,350))},700))};
   next();
 }
 const QL=['Что бы вас убедило?','Что непонятно?','С чем сравниваете?'];
 let cur=null;
-$('#pick').innerHTML=C.map(p=>`<button class="chip" aria-pressed="false" data-p="${p.id}">${p.n}</button>`).join('');
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;cur=by(b.dataset.p);
   $('#pick').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
   $('#qs').innerHTML=QL.map((q,i)=>`<button class="chip" aria-pressed="false" data-q="${i}">${q}</button>`).join('');
@@ -478,45 +789,76 @@ $('#qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b
   $('#ans').innerHTML=`<div class="who mut" style="font-size:13px">${cur.n}</div>${cur.a[+b.dataset.q]}`});
 
 /* report */
-$('#obj').innerHTML=OBJ.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%;background:var(--${o[2]})"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
-$('#plus').innerHTML=PLUS.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
-$('#rew').innerHTML=REW.map(r=>`<div class="rw"><s>${r[0]}</s><em>${r[1]}</em></div>`).join('');
-$('#ques').innerHTML=QUES.map(q=>`<li>${q}</li>`).join('');
-$('#recs').innerHTML=RECS.map(q=>`<li>${q}</li>`).join('');
-let mat='faq';const showMat=()=>{$('#mat').textContent=MAT[mat];document.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===mat))};showMat();
+let mat='faq';
+function renderReport(){
+  const sc=d.C.map(p=>p.s),avgS=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length);
+  const ref=sc.filter(s=>s<45).length,dbt=sc.filter(s=>s>=45&&s<65).length,rdy=sc.filter(s=>s>=65).length;
+  $('#repH').textContent=d.head;
+  $('#repP').textContent=`${d.full} · сводка координатора по 5 клиентам и 4 экспертам. Готовы подключиться: ${rdy}, сомневаются: ${dbt}, скорее откажутся: ${ref}.`;
+  $('#kAvg').textContent=avgS;$('#kRef').textContent=ref+' из 5';
+  $('#kObj').textContent=d.OBJ.length;$('#kObjL').textContent=pl(d.OBJ.length,['возражение','возражения','возражений']).replace(/^\d+ /,'');
+  $('#kRew').textContent=d.REW.length;$('#kRewL').textContent=pl(d.REW.length,['непонятная формулировка','непонятные формулировки','непонятных формулировок']).replace(/^\d+ /,'');
+  $('#obj').innerHTML=d.OBJ.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%;background:var(--${o[2]})"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
+  $('#plus').innerHTML=d.PLUS.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]*20}%"></i></div><span class="n">${o[1]} из 5</span></div>`).join('');
+  $('#rew').innerHTML=d.REW.map(r=>`<div class="rw"><s>${r[0]}</s><em>${r[1]}</em></div>`).join('');
+  $('#ques').innerHTML=d.QUES.map(q=>`<li>${q}</li>`).join('');
+  $('#recs').innerHTML=d.RECS.map(q=>`<li>${q}</li>`).join('');
+  showMat();
+}
+const showMat=()=>{$('#mat').textContent=d.MAT[mat];document.querySelectorAll('[data-mat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mat===mat))};
 document.querySelectorAll('[data-mat]').forEach(b=>b.addEventListener('click',()=>{mat=b.dataset.mat;showMat()}));
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAT[mat]);$('#copy').textContent='Скопировано'}catch(e){$('#copy').textContent='Не удалось'}setTimeout(()=>$('#copy').textContent='Копировать',1600)});
+$('#copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(d.MAT[mat]);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=d.MAT[mat];document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}$('#copy').textContent=ok?'Скопировано':'Выделите текст вручную';setTimeout(()=>$('#copy').textContent='Копировать',1600)});
 
 /* what-if */
-const val={...BASE};
-const score=(p,v)=>{const w=p.w;const d=-w.fee*(v.fee-BASE.fee)/1000-w.acq*(v.acq-BASE.acq)*10-w.bal*(v.bal-BASE.bal)/100000-w.cash*(v.cash-BASE.cash)*10+w.free*(v.free-BASE.free)/5;return Math.max(5,Math.min(95,Math.round(p.s+d)))};
-const avg=v=>Math.round(C.reduce((a,p)=>a+score(p,v),0)/C.length);
-$('#sliders').innerHTML=SL.map(s=>`<div class="sl"><div class="l"><label for="s-${s.k}" style="margin:0;color:var(--ink)">${s.l}</label><b id="o-${s.k}"></b></div><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}" value="${s.v}"></div>`).join('');
-$('#presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" aria-pressed="${i===0}" data-pr="${i}">${p[0]}</button>`).join('');
-$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;Object.assign(val,BASE,PRESETS[+b.dataset.pr][1]);
-  SL.forEach(s=>$('#s-'+s.k).value=val[s.k]);$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderWI()});
-SL.forEach(s=>$('#s-'+s.k).addEventListener('input',e=>{val[s.k]=+e.target.value;$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));renderWI()}));
-const sign=d=>d>0?'+'+d:d===0?'0':'−'+Math.abs(d);
-function renderWI(){
-  SL.forEach(s=>$('#o-'+s.k).textContent=s.u(val[s.k]));
-  const rows=C.map(p=>{const was=p.s,now=score(p,val);return {p,was,now,d:now-was}});
-  $('#dbs').innerHTML=rows.map(r=>{const lo=Math.min(r.was,r.now),hi=Math.max(r.was,r.now);const q=r.p.q[r.now<45?0:r.now<65?1:2];
-    return `<div class="db"><div><b>${r.p.n}</b><small class="mut" style="display:block;font-size:13px">${r.p.t}</small></div>
-    <div><div class="trk"><div class="seg" style="left:${lo}%;width:${hi-lo}%;background:${r.d>=0?'var(--ok)':'var(--bad)'};opacity:.5"></div><div class="dot was" style="left:${r.was}%"></div><div class="dot now" style="left:${r.now}%"></div></div><div class="quote">«${q}»</div></div>
-    <div class="dl ${r.d>0?'up':r.d<0?'dn':'mut'}">${sign(r.d)}</div></div>`}).join('');
-  const a0=avg(BASE),a1=avg(val),d=a1-a0;
-  $('#avgNow').textContent=a1;$('#avgWas').textContent=a0;$('#avgD').textContent=d?sign(d):'';$('#avgD').className='dl '+(d>0?'up':d<0?'dn':'');
-  const changed=SL.filter(s=>val[s.k]!==BASE[s.k]);
-  if(!changed.length){$('#verdict').textContent='Это базовый тариф. Измените параметр или выберите готовый вариант — пересчитаю реакцию всех клиентов.';return}
-  const best=[...rows].sort((x,y)=>y.d-x.d)[0],worst=[...rows].sort((x,y)=>x.now-y.now)[0];
-  const likes=rows.filter(r=>r.now>=65).length;
-  $('#verdict').textContent=`Изменено: ${changed.map(s=>s.l.toLowerCase()+' '+s.u(val[s.k])).join(', ')}. `+
-   (best.d>0?`Сильнее всего выросла реакция у клиента «${best.p.n}» (${sign(best.d)}). `:'Ни у кого из клиентов интерес не вырос. ')+
-   `Готовы подключиться ${likes} из 5. Самый низкий интерес у клиента «${worst.p.n}» (${worst.now}): «${worst.p.q[worst.now<45?0:worst.now<65?1:2]}»`;
+let val={},BASE={};
+const score=(p,v)=>{let x=p.s;d.SL.forEach(s=>{x+=(p.w[s.k]||0)*s.g*(v[s.k]-s.v)/s.nm});return Math.max(5,Math.min(95,Math.round(x)))};
+const avg=v=>Math.round(d.C.reduce((a,p)=>a+score(p,v),0)/d.C.length);
+const sign=x=>x>0?'+'+x:x===0?'0':'−'+Math.abs(x);
+function initWI(){
+  BASE=Object.fromEntries(d.SL.map(s=>[s.k,s.v]));val={...BASE};
+  $('#sliders').innerHTML=d.SL.map(s=>`<div class="sl"><div class="l"><label for="s-${s.k}" style="margin:0;color:var(--ink)">${s.l}</label><b id="o-${s.k}"></b></div><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}" value="${s.v}"></div>`).join('');
+  $('#presets').innerHTML=d.PRESETS.map((p,i)=>`<button class="chip" aria-pressed="${i===0}" data-pr="${i}">${p[0]}</button>`).join('');
+  d.SL.forEach(s=>$('#s-'+s.k).addEventListener('input',e=>{val[s.k]=+e.target.value;$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));renderWI()}));
+  renderWI();
 }
-renderWI();
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;val=Object.assign({},BASE,d.PRESETS[+b.dataset.pr][1]);
+  d.SL.forEach(s=>$('#s-'+s.k).value=val[s.k]);$('#presets').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderWI()});
+function renderWI(){
+  d.SL.forEach(s=>$('#o-'+s.k).textContent=s.u(val[s.k]));
+  const rows=d.C.map(p=>{const now=score(p,val);return {p,was:p.s,now,d:now-p.s}});
+  $('#dbs').innerHTML=rows.map(r=>{const lo=Math.min(r.was,r.now),hi=Math.max(r.was,r.now);
+    return `<div class="db"><div><b>${r.p.n}</b><small class="mut" style="display:block;font-size:13px">${r.p.t}</small></div>
+    <div class="mid"><div class="trk"><div class="seg" style="left:${lo}%;width:${hi-lo}%;background:${r.d>=0?'var(--ok)':'var(--bad)'};opacity:.5"></div><div class="dot was" style="left:${r.was}%"></div><div class="dot now" style="left:${r.now}%"></div></div><div class="quote">«${r.p.q[bucket(r.now)]}»</div></div>
+    <div class="dl ${r.d>0?'up':r.d<0?'dn':'mut'}">${sign(r.d)}</div></div>`}).join('');
+  const a0=avg(BASE),a1=avg(val),dd=a1-a0;
+  $('#avgNow').textContent=a1;$('#avgWas').textContent=a0;$('#avgD').textContent=dd?sign(dd):'';$('#avgD').className='dl '+(dd>0?'up':dd<0?'dn':'');
+  const changed=d.SL.filter(s=>Math.abs(val[s.k]-BASE[s.k])>1e-9);
+  if(!changed.length){$('#verdict').textContent='Это базовый вариант. Измените параметр или выберите готовый вариант — пересчитаю реакцию всех клиентов.';return}
+  const best=[...rows].sort((x,y)=>y.d-x.d)[0],worst=[...rows].sort((x,y)=>x.now-y.now)[0];
+  const likes=rows.filter(r=>r.now>=65).length,refuse=rows.filter(r=>r.now<45).length;
+  $('#verdict').textContent=`Изменено: ${changed.map(s=>s.l.toLowerCase()+' — '+s.u(val[s.k])).join(', ')}. `+
+   (best.d>0?`Сильнее всего выросла реакция у клиента «${best.p.n}» (${sign(best.d)}). `:'Ни у кого из клиентов интерес не вырос. ')+
+   `Готовы подключиться ${likes} из 5, скорее откажутся ${refuse}. Самый низкий интерес у клиента «${worst.p.n}» (${worst.now}): «${worst.p.q[bucket(worst.now)]}»`;
+}
 
-go(location.hash.slice(1));
+/* effect */
+const EN={msb:D.msb.eff.n,ret:D.ret.eff.n,trn:D.trn.eff.n};
+$('#eRows').innerHTML=ORDER.map(k=>`<div class="erow"><div><b>${D[k].full}</b><small>${D[k].eff.l}</small></div><input type="range" id="en-${k}" min="1" max="50" step="1" value="${EN[k]}" aria-label="${D[k].full}: продуктов в год"><div class="r" id="er-${k}"></div></div>`).join('');
+const mln=v=>(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн ₸';
+function renderEff(){
+  const cost=+$('#eCost').value,share=+$('#eShare').value/100;
+  $('#oCost').textContent=fmt(cost)+' ₸';$('#oShare').textContent=Math.round(share*100)+'%';
+  let tests=0,save=0;
+  ORDER.forEach(k=>{const n=+$('#en-'+k).value;tests+=n;const s=n*share*cost;save+=s;$('#er-'+k).innerHTML=`${n} в год<small>≈ ${mln(s)}</small>`});
+  $('#eSave').textContent=mln(save);$('#eTests').textContent=tests;
+  $('#eWeeks').textContent=fmt(tests*share);
+}
+document.querySelectorAll('#effect input[type=range]').forEach(i=>i.addEventListener('input',renderEff));
+renderEff();
+
+setDir('msb');
+let h0='';try{h0=location.hash.slice(1)}catch(e){}
+go(h0);
 }
 </script>
 </body>
