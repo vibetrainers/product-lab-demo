@@ -101,6 +101,22 @@ path.ln.ok{stroke:rgba(139,108,255,.75);stroke-width:2}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .typing{font-size:14px;color:var(--mut);padding-left:52px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+.hbars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:150px}
+.hbars div{display:grid;gap:6px;justify-items:center;align-self:end;font-size:13px;color:var(--mut)}
+.hbars i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cy),var(--vi))}
+.hbars b{color:var(--ink);font:700 14px Manrope,sans-serif}
+.st{font-size:13px;font-weight:600;white-space:nowrap}
+.st-ok{color:var(--ok)}.st-warn{color:var(--warn)}.st-run{color:var(--cy)}.st-bad{color:var(--bad)}
+
+.drop.over{background:rgba(56,214,245,.12);border-color:var(--cy)}
+.recog{display:grid;gap:8px;margin-top:16px}
+.recog div{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.recog div::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.recog .run{color:var(--cy)}.recog .run::before{border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
+.recog .ok{color:var(--ink)}.recog .ok::before{background:var(--ok);border-color:var(--ok)}
+.empty{min-height:300px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut);background:rgba(5,6,18,.4)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .chip{font:500 14px Inter,sans-serif;color:var(--ink);background:rgba(139,108,255,.12);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:left}
 .chip[aria-pressed=true]{background:linear-gradient(135deg,rgba(56,214,245,.3),rgba(139,108,255,.4));border-color:var(--cy)}
 .ans{margin-top:14px;padding:14px;border-radius:14px;background:rgba(5,6,18,.55);border:1px solid var(--line);font-size:15px;min-height:72px}
@@ -205,10 +221,12 @@ td.v{white-space:normal;min-width:8.5em}
   <div class="dirs" id="dirs"></div>
   <div class="grid2">
     <div class="glass">
-      <div class="drop" id="drop"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div><b id="fname"></b><small class="mut" style="display:block">PDF, Word, PowerPoint или текст · нажмите, чтобы выбрать другой файл</small></div></div>
+      <div class="drop" id="drop"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><div><b id="fname"></b><small class="mut" style="display:block" id="fsub"></small></div></div>
       <input type="file" id="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" hidden>
+      <div class="recog" id="recog" hidden></div>
       <label for="prod">Условия продукта — можно отредактировать или вставить свои</label>
-      <textarea id="prod" spellcheck="false"></textarea>
+      <div class="empty" id="empty"><div><span id="emptyT">Загрузите файл с условиями продукта или возьмите готовый шаблон направления</span><br><button class="btn" id="sample" style="margin-top:14px"></button></div></div>
+      <textarea id="prod" spellcheck="false" hidden></textarea>
     </div>
     <div class="glass">
       <div class="kicker">Кто будет проверять</div>
@@ -216,7 +234,7 @@ td.v{white-space:normal;min-width:8.5em}
       <div id="listC"></div>
       <h3 style="margin:16px 0 6px">4 агента-эксперта и координатор</h3>
       <div id="listE"></div>
-      <div class="foot"><span class="mut" style="font-size:14px">Займёт около минуты</span><button class="btn pri" data-go="parse">Запустить лабораторию <span aria-hidden="true">→</span></button></div>
+      <div class="foot"><span class="mut" style="font-size:14px">Займёт около минуты</span><button class="btn pri" data-go="parse" id="launch" disabled>Запустить лабораторию <span aria-hidden="true">→</span></button></div>
     </div>
   </div>
 </section>
@@ -273,6 +291,16 @@ td.v{white-space:normal;min-width:8.5em}
     <div class="glass"><h3 style="margin-bottom:12px">Готовые материалы</h3>
       <div class="tabs"><button class="chip" aria-pressed="true" data-mat="faq">FAQ для колл-центра</button><button class="chip" aria-pressed="false" data-mat="obj">Ответы на возражения</button><button class="btn" id="copy" style="margin-left:auto">Копировать</button></div>
       <pre class="mat" id="mat"></pre></div>
+  </div>
+  <div class="hist">
+    <div class="head" style="margin:40px 0 18px"><div><h2>Аналитика по всем проверкам</h2><p class="mut">История проверок и запусков всех направлений: как менялся интерес клиентов после доработки условий и совпал ли прогноз с фактом. <span class="tag" style="margin:0">Пример: данные условные</span></p></div><div class="chips" id="hF"></div></div>
+    <div class="kpis" id="hK"></div>
+    <div class="grid2">
+      <div class="glass"><h3 style="margin-bottom:4px">Интерес клиентов: первая версия → после доработки</h3><p class="mut" style="font-size:14px;margin-bottom:6px">Серая точка — первая проверка, голубая — финальная версия условий</p><div id="hD"></div></div>
+      <div class="glass"><h3 style="margin-bottom:12px">Частые возражения во всех продуктах</h3><div id="hO"></div>
+        <h3 style="margin:22px 0 12px">Проверок по месяцам</h3><div class="hbars" id="hM"></div></div>
+    </div>
+    <div class="glass scroll" style="margin-top:20px"><h3 style="margin-bottom:10px">История проверок</h3><table class="stack"><thead><tr><th>Месяц</th><th>Направление</th><th>Продукт</th><th>Версий</th><th>Интерес</th><th>Решение</th><th>Факт после запуска</th></tr></thead><tbody id="hT"></tbody></table></div>
   </div>
 </section>
 
@@ -361,7 +389,7 @@ const STEPS=[['upload','Старт'],['parse','Разбор'],['agents','Аге�
 const IC={doc:'M4 6h16M4 12h10M4 18h7',bar:'M4 20V10M10 20V4M16 20v-7M22 20H2',pen:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
 const D={
 msb:{key:'msb',name:'МСБ',full:'Малый и средний бизнес',icon:'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
- prod:{t:'Тариф «Старт Бизнес»',s:'РКО для ИП и малого бизнеса',file:'Тариф «Старт Бизнес».pdf'},
+ prod:{t:'Тариф «Старт Бизнес»',s:'РКО для ИП и малого бизнеса',file:'Тариф Старт Бизнес.pdf'},
  eff:{n:16,l:'тарифы РКО, пакеты, эквайринг'},
  text:`Тариф «Старт Бизнес» для ИП и малого бизнеса
 
@@ -464,7 +492,7 @@ obj:`Ответы на возражения
 },
 
 ret:{key:'ret',name:'Розница',full:'Розничный бизнес',icon:'M3 6h18v12H3zM3 10h18M7 15h4',
- prod:{t:'Кредитная карта «Свобода»',s:'Кэшбэк, льготный период, рассрочка',file:'Карта «Свобода» — условия.pptx'},
+ prod:{t:'Кредитная карта «Свобода»',s:'Кэшбэк, льготный период, рассрочка',file:'Карта Свобода — условия.pdf'},
  eff:{n:20,l:'карты, депозиты, кредиты, акции'},
  text:`Кредитная карта «Свобода» с кэшбэком
 
@@ -567,7 +595,7 @@ obj:`Ответы на возражения
 },
 
 trn:{key:'trn',name:'Транзакции',full:'Транзакционный бизнес',icon:'M4 8h13l-3-3M20 16H7l3 3',
- prod:{t:'Переводы «Мост»',s:'По номеру телефона и за рубеж',file:'Условия переводов «Мост».docx'},
+ prod:{t:'Переводы «Мост»',s:'По номеру телефона и за рубеж',file:'Переводы Мост — условия.pdf'},
  eff:{n:12,l:'переводы, платежи, QR, лимиты'},
  text:`Переводы «Мост»: по номеру телефона и за рубеж
 
@@ -703,7 +731,7 @@ function setDir(k){
   document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===k));
   timers.forEach(clearTimeout);timers=[];feedT.forEach(clearTimeout);feedT=[];
   ran=false;fed=false;
-  $('#fname').textContent=d.prod.file;$('#prod').value=d.text;
+  resetUpload();
   $('#listC').innerHTML=d.C.map(p=>`<div class="ag">${av(p)}<div><b>${p.n}</b><small>${p.r} · ${p.t}</small></div></div>`).join('');
   $('#listE').innerHTML=d.E.map(e=>`<div class="ag">${eav(e)}<div><b>${e.n}</b><small>${e.r}</small></div></div>`).join('');
   $('#pcT').textContent=d.prod.t;$('#pcS').textContent=d.prod.s;
@@ -714,15 +742,48 @@ function setDir(k){
   $('#feed').innerHTML='';cur=null;
   $('#pick').innerHTML=d.C.map(p=>`<button class="chip" aria-pressed="false" data-p="${p.id}">${p.n}</button>`).join('');
   $('#qs').innerHTML='';$('#ans').innerHTML='<span class="mut">Выберите клиента и вопрос.</span>';
-  renderReport();initWI();renderParse();
+  renderReport();initWI();renderParse();if(typeof renderHist==='function')renderHist();
   if(curSec==='agents'){run();requestAnimationFrame(drawLines)}
   if(curSec==='table')feed();
 }
 
 /* upload */
-$('#drop').addEventListener('click',()=>$('#file').click());
-$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('#fname').textContent=f.name;
-  if(/\.txt$/i.test(f.name)){const r=new FileReader();r.onload=()=>{$('#prod').value=r.result};r.readAsText(f)}});
+const drop=$('#drop');let upT=[];
+const SAMPLE={msb:/старт|бизнес|рко|тариф/i,ret:/свобод|карт|кредит/i,trn:/мост|перевод/i};
+function resetUpload(){
+  upT.forEach(clearTimeout);upT=[];
+  $('#fname').textContent='Перетащите файл или нажмите, чтобы выбрать';$('#fsub').textContent='PDF, Word, PowerPoint или текст';
+  $('#prod').value=d.text;$('#prod').hidden=true;$('#empty').hidden=false;$('#recog').hidden=true;
+  $('#emptyT').textContent='Загрузите файл с условиями продукта или возьмите готовый шаблон направления';
+  $('#sample').hidden=false;$('#sample').textContent='Взять шаблон: '+d.prod.t;$('#launch').disabled=true;
+}
+const RSTEPS=['Читаю документ','Извлекаю текст и таблицы','Нахожу тарифы, сноски и условия','Готово: условия собраны'];
+function loadDoc(name,size,text){
+  const hit=ORDER.find(k=>SAMPLE[k].test(name));
+  if(hit&&hit!==d.key&&text===null)setDir(hit);
+  upT.forEach(clearTimeout);upT=[];
+  $('#fname').textContent=name;$('#fsub').textContent=(size?Math.max(1,Math.round(size/1024))+' КБ · ':'шаблон · ')+'распознаю…';
+  $('#launch').disabled=true;$('#prod').hidden=true;$('#empty').hidden=false;$('#sample').hidden=true;$('#emptyT').textContent='Распознаю документ…';
+  const rc=$('#recog');rc.hidden=false;rc.innerHTML=RSTEPS.map(t=>`<div>${t}</div>`).join('');
+  const it=[...rc.children],k=reduce?0:1;
+  it.forEach((x,i)=>upT.push(setTimeout(()=>it.forEach((y,j)=>y.className=j<i?'ok':j===i?'run':''),i*700*k)));
+  upT.push(setTimeout(()=>{
+    it.forEach(y=>y.className='ok');$('#empty').hidden=true;const ta=$('#prod');ta.hidden=false;
+    const full=text===null?d.text:text;let n=0;
+    $('#fsub').textContent='распознано · нажмите, чтобы загрузить другой файл';
+    const step=()=>{n=Math.min(full.length,n+(reduce?full.length:22));ta.value=full.slice(0,n);ta.scrollTop=ta.scrollHeight;
+      if(n<full.length)upT.push(setTimeout(step,16));else{ta.scrollTop=0;$('#launch').disabled=false;renderParse()}};
+    step()},RSTEPS.length*700*k));
+}
+function takeFile(f){if(!f)return;
+  if(/\.txt$/i.test(f.name)){const rd=new FileReader();rd.onload=()=>loadDoc(f.name,f.size,String(rd.result));rd.readAsText(f)}
+  else loadDoc(f.name,f.size,null)}
+drop.addEventListener('click',()=>$('#file').click());
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');takeFile(e.dataTransfer.files[0])});
+$('#file').addEventListener('change',e=>{takeFile(e.target.files[0]);e.target.value=''});
+$('#sample').addEventListener('click',()=>loadDoc(d.prod.file,0,null));
 
 /* parse: curated rows for the demo text, rule-based analyst for any other text */
 const LBL={ok:'Понятно',warn:'Внимание',bad:'Риск'};
@@ -884,6 +945,42 @@ function renderEff(){
 document.querySelectorAll('#effect input[type=range]').forEach(i=>i.addEventListener('input',renderEff));
 renderEff();
 
+
+/* history analytics (mock) */
+const HIST=[
+ ['2026-12','msb','Тариф «Старт Бизнес»',4,48,63,'run','Сейчас на проверке',null],
+ ['2026-12','ret','Кредитная карта «Свобода»',6,44,61,'run','Сейчас на проверке',null],
+ ['2026-12','trn','Переводы «Мост»',3,52,66,'run','Сейчас на проверке',null],
+ ['2026-11','ret','Депозит «Сенім»',5,57,71,'ok','Возражения агентов совпали с вопросами в колл-центр: 4 из 5',true],
+ ['2026-11','msb','Пакет «Торговля»',3,41,58,'ok','Сноску о лимитах убрали до запуска, жалоб на неё нет',true],
+ ['2026-11','trn','QR-оплата для ТСП',4,60,74,'ok','Главная жалоба — срок зачисления, агенты её предсказали',true],
+ ['2026-10','ret','Рассрочка 0-0-12',2,66,70,'ok','Вопросы о минимальном платеже — как в прогнозе',true],
+ ['2026-10','msb','Эквайринг для кофеен',5,38,55,'bad','Запуск отложен: ставку пересматривают с партнёром',null],
+ ['2026-10','trn','Лимиты переводов за рубеж',3,35,49,'ok','Недовольство лимитом сильнее прогноза',false],
+ ['2026-09','ret','Автокредит «Жол»',4,46,62,'ok','Вопросы о страховке — как в прогнозе',true],
+ ['2026-09','msb','Зарплатный проект для МСБ',3,54,67,'ok','Возражения совпали частично: 2 из 4',false],
+ ['2026-08','trn','Кэшбэк за оплату по QR',2,62,69,'ok','Вопросы о потолке кэшбэка — как в прогнозе',true]
+];
+const HOBJ=[['Важное условие в сноске',{msb:4,ret:3,trn:2}],['Минимальная комиссия на малых суммах',{msb:3,ret:1,trn:3}],['Непонятная полная стоимость (ГЭСВ)',{msb:0,ret:4,trn:0}],['Тарифы меняются в одностороннем порядке',{msb:2,ret:2,trn:2}],['Лимиты и потолки выгоды',{msb:1,ret:2,trn:3}]];
+const HST={ok:['Запущен','st-ok'],bad:['Отложен','st-bad'],run:['На проверке','st-run']};
+const MON={'2026-07':'июл','2026-08':'авг','2026-09':'сен','2026-10':'окт','2026-11':'ноя','2026-12':'дек'};
+let hf='all';
+$('#hF').innerHTML=[['all','Все'],...ORDER.map(k=>[k,D[k].name])].map(([k,t])=>`<button class="chip" data-hf="${k}" aria-pressed="${k==='all'}">${t}</button>`).join('');
+$('#hF').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(!b)return;hf=b.dataset.hf;$('#hF').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderHist()});
+function renderHist(){
+  const R=HIST.filter(h=>hf==='all'||h[1]===hf);
+  const runs=R.reduce((a,h)=>a+h[3],0),gain=R.length?Math.round(R.reduce((a,h)=>a+h[5]-h[4],0)/R.length):0;
+  const L=R.filter(h=>h[8]!==null),hit=L.filter(h=>h[8]).length;
+  $('#hK').innerHTML=[[R.length,'продуктов проверено за полгода'],[runs,'вариантов условий проверено'],['+'+gain,'в среднем рост интереса после доработки'],[L.length?hit+' из '+L.length:'—','запусков: прогноз совпал с фактом']]
+    .map(([b,t],i)=>`<div class="glass kpi"><b${i===2?' class="grad"':''}>${b}</b><span>${t}</span></div>`).join('');
+  $('#hD').innerHTML=R.map(h=>`<div class="db" style="grid-template-columns:minmax(0,190px) minmax(0,1fr) 56px"><div><b style="font-size:15px">${esc(h[2])}</b><small class="mut" style="display:block;font-size:13px">${D[h[1]].name} · ${h[3]} верс.</small></div><div class="trk"><div class="seg" style="left:${h[4]}%;width:${h[5]-h[4]}%;background:var(--ok);opacity:.5"></div><div class="dot was" style="left:${h[4]}%"></div><div class="dot now" style="left:${h[5]}%"></div></div><div class="dl up">+${h[5]-h[4]}</div></div>`).join('');
+  const O=HOBJ.map(([t,v])=>[t,hf==='all'?v.msb+v.ret+v.trn:v[hf]]).filter(o=>o[1]>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...O.map(o=>o[1]));
+  $('#hO').innerHTML=O.map(o=>`<div class="row"><span>${o[0]}</span><div class="meter"><i style="width:${o[1]/mx*100}%"></i></div><span class="n">${pl(o[1],['продукт','продукта','продуктов'])}</span></div>`).join('');
+  const M=Object.keys(MON).map(k=>[MON[k],R.filter(h=>h[0]===k).reduce((a,h)=>a+h[3],0)]),mm=Math.max(1,...M.map(x=>x[1]));
+  $('#hM').innerHTML=M.map(([l,n])=>`<div><b>${n||''}</b><i style="height:${Math.max(4,n/mm*100)}px"></i><span>${l}</span></div>`).join('');
+  $('#hT').innerHTML=R.map(h=>`<tr${h[1]===d.key&&h[6]==='run'?' style="background:rgba(56,214,245,.06)"':''}><td>${MON[h[0]]} ${h[0].slice(0,4)}</td><td>${D[h[1]].name}</td><td>${esc(h[2])}</td><td>${h[3]}</td><td style="white-space:nowrap">${h[4]} → ${h[5]}</td><td><span class="st ${HST[h[6]][1]}">${HST[h[6]][0]}</span></td><td>${esc(h[7])}</td></tr>`).join('');
+}
+renderHist();
 setDir('msb');
 let h0='';try{h0=location.hash.slice(1)}catch(e){}
 go(h0);
